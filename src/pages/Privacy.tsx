@@ -78,21 +78,21 @@ const Privacy = () => {
             <h3 className="text-xl font-semibold text-foreground mb-3">2.5 Onboarding Questionnaire</h3>
             <p className="text-foreground leading-relaxed mb-2">When you first set up Rhema, we ask a few questions so we can suggest a plan that suits you. Everyone is asked about:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>What draws you to Rhema</li>
               <li>How many Bible verses you already know</li>
+              <li>What's on your heart in this season, which we use to suggest a starter plan</li>
               <li>What gets in the way of memorising Scripture</li>
               <li>The pace you'd like to go at</li>
               <li>Your preferred Bible translation</li>
               <li>Where you heard about Rhema</li>
             </ul>
-            <p className="text-foreground leading-relaxed mb-2">Only if you tick the optional box agreeing to it, we also ask about:</p>
+            <p className="text-foreground leading-relaxed mb-2">Only if you tick the optional box agreeing to it, we also collect:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li>What draws you to Rhema</li>
               <li>Where you are in your walk with Jesus</li>
-              <li>What's on your heart in this season</li>
               <li>Whether you prayed the short prayer before your first day</li>
             </ul>
             <p className="text-foreground leading-relaxed mb-4">
-              Your answers are stored with your account in Supabase and sent to PostHog, our analytics provider, so we can suggest a plan, understand who uses Rhema and improve the app. The second group of answers is about your faith; please see "Information about your faith" in Section 4. Most questions can be skipped.
+              Your answers are stored with your account in Supabase and sent to PostHog, our analytics provider, so we can suggest a plan, understand who uses Rhema and improve the app. The second group is about your faith; please see "Information about your faith" in Section 4. Most questions can be skipped.
             </p>
 
             <h3 className="text-xl font-semibold text-foreground mb-3">2.6 Plans, Progress and Reminders</h3>
@@ -140,7 +140,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, and creating meditations you ask for</li>
               <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
-              <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith questions described below. You can withdraw consent at any time</li>
+              <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith question described below. You can withdraw consent at any time</li>
               <li><strong>Legal Obligation</strong> - To comply with legal requirements</li>
             </ul>
             <p className="text-foreground leading-relaxed">
@@ -152,10 +152,10 @@ const Privacy = () => {
               checkbox is live in the app.
             */}
             <p className="text-foreground leading-relaxed mt-4">
-              <strong>Information about your faith.</strong> Three optional onboarding questions (see Section 2.5) can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We only ask these questions, and only store and use your answers, if you give your <strong>explicit consent</strong> by ticking a box that is separate from signing up and unticked to begin with. If you leave it unticked, we skip those questions and you can use all of Rhema in the same way.
+              <strong>Information about your faith.</strong> Where you are in your walk with Jesus, and whether you prayed the short prayer before your first day (see Section 2.5), can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We only ask that question, and only store and use these answers, if you give your <strong>explicit consent</strong> by ticking a box that is separate from signing up and unticked to begin with. If you leave it unticked, we skip that question, don't record whether you prayed, and you can use all of Rhema in the same way.
             </p>
             <p className="text-foreground leading-relaxed mt-4">
-              With your consent, we use your answers to suggest a plan that suits you and to understand and improve Rhema, including through PostHog, our analytics provider. We share them only with the service providers listed in Section 6, and never for advertising. You can withdraw your consent at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will then delete your faith answers from our database and ask PostHog to delete them too. Withdrawing does not affect anything we did before you withdrew.
+              With your consent, we use these answers to tailor Rhema to you and to understand the community we serve and improve Rhema, including through PostHog, our analytics provider. We share them only with the service providers listed in Section 6, and never for advertising. You can withdraw your consent at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will then delete your faith answers from our database and ask PostHog to delete them too. Withdrawing does not affect anything we did before you withdrew.
             </p>
           </section>
 
@@ -182,7 +182,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Supabase</strong> - Our database and account sign-in. Stores your account, onboarding answers, plans and progress, and "Can't afford Pro?" requests.</li>
               <li><strong>Google and Apple (Sign-In)</strong> - Let you sign in with your Google account or Apple ID. They share your name and email address with us.</li>
-              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers (your faith answers only if you have consented), and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
+              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers (your faith answer only if you have consented), and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
               <li><strong>RevenueCat</strong> - Manages subscriptions. Receives your account's user ID and your purchase and subscription status from Apple or Google, so we know whether to unlock Rhema Pro. Hosted in the United States.</li>
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
