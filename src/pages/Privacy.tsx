@@ -72,7 +72,7 @@ const Privacy = () => {
               <li>App usage statistics (features used, session duration)</li>
               <li>Error logs and crash reports for app stability</li>
               <li>IP address and general location (country level)</li>
-              <li><strong>Session replay recordings</strong> - A recording of the in-app screens you see and the taps you make during your first session in the app, made with PostHog. We use it to see where people get stuck when getting started.</li>
+              <li><strong>Session replay recordings</strong> - A recording of the in-app screens you see and the taps you make during your first session in the app, made with PostHog. All text and images are hidden in these recordings, so they show the layout of each screen but not what you read or type. We use them to see where people get stuck when getting started.</li>
             </ul>
 
             <h3 className="text-xl font-semibold text-foreground mb-3">2.5 Onboarding Questionnaire</h3>
@@ -145,8 +145,10 @@ const Privacy = () => {
             {/*
               TODO(Josh): confirm the UK GDPR Article 9 condition for processing the
               faith-related onboarding answers (special category data) with your own
-              legal advice, e.g. explicit consent, then state it in the paragraph below.
-              Deliberately left unstated here.
+              legal advice, then state it in the paragraph below. ICO guidance points
+              to explicit consent for a company like Agape Labs Ltd; if so, the app
+              needs a clear consent step before these questions. Deliberately left
+              unstated here until confirmed.
             */}
             <p className="text-foreground leading-relaxed mt-4">
               <strong>Information about your faith.</strong> Some onboarding questions (see Section 2.5), such as where you are in your walk with Jesus and what's on your heart, can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We collect these answers to suggest a plan that suits you and to understand and improve Rhema, and we share them only with the service providers listed in Section 6. Where the app lets you skip a question, answering is optional. You can ask us to delete your answers at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
@@ -176,7 +178,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Supabase</strong> - Our database and account sign-in. Stores your account, onboarding answers, plans and progress, and "Can't afford Pro?" requests.</li>
               <li><strong>Google and Apple (Sign-In)</strong> - Let you sign in with your Google account or Apple ID. They share your name and email address with us.</li>
-              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers, and recordings of your first session's in-app screens. It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
+              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers, and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
               <li><strong>RevenueCat</strong> - Manages subscriptions. Receives your account's user ID and your purchase and subscription status from Apple or Google, so we know whether to unlock Rhema Pro. Hosted in the United States.</li>
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
@@ -281,7 +283,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Local storage for app preferences and session management</li>
               <li>Analytics with <strong>PostHog</strong>, which records events about how you use the app and links them to your account</li>
-              <li>Session replay with <strong>PostHog</strong>, which records the in-app screens you see and the taps you make during your first session</li>
+              <li>Session replay with <strong>PostHog</strong>, which records the in-app screens you see and the taps you make during your first session, with all text and images hidden</li>
               <li>Authentication tokens to maintain your logged-in session</li>
             </ul>
             <p className="text-foreground leading-relaxed">
