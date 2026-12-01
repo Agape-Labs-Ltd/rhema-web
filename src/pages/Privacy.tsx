@@ -76,19 +76,23 @@ const Privacy = () => {
             </ul>
 
             <h3 className="text-xl font-semibold text-foreground mb-3">2.5 Onboarding Questionnaire</h3>
-            <p className="text-foreground leading-relaxed mb-2">When you first set up Rhema, we ask a few questions so we can suggest a plan that suits you. We collect your answers about:</p>
+            <p className="text-foreground leading-relaxed mb-2">When you first set up Rhema, we ask a few questions so we can suggest a plan that suits you. Everyone is asked about:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li>What draws you to Rhema</li>
-              <li>Where you are in your walk with Jesus</li>
               <li>How many Bible verses you already know</li>
-              <li>What's on your heart</li>
-              <li>What gets in the way of reading or memorising Scripture</li>
+              <li>What gets in the way of memorising Scripture</li>
               <li>The pace you'd like to go at</li>
               <li>Your preferred Bible translation</li>
               <li>Where you heard about Rhema</li>
             </ul>
+            <p className="text-foreground leading-relaxed mb-2">Only if you tick the optional box agreeing to it, we also ask about:</p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>What draws you to Rhema</li>
+              <li>Where you are in your walk with Jesus</li>
+              <li>What's on your heart in this season</li>
+              <li>Whether you prayed the short prayer before your first day</li>
+            </ul>
             <p className="text-foreground leading-relaxed mb-4">
-              Your answers are stored with your account in Supabase and sent to PostHog, our analytics provider, so we can understand who uses Rhema and improve the app. Some of these answers are about your faith; please see "Information about your faith" in Section 4.
+              Your answers are stored with your account in Supabase and sent to PostHog, our analytics provider, so we can suggest a plan, understand who uses Rhema and improve the app. The second group of answers is about your faith; please see "Information about your faith" in Section 4. Most questions can be skipped.
             </p>
 
             <h3 className="text-xl font-semibold text-foreground mb-3">2.6 Plans, Progress and Reminders</h3>
@@ -134,24 +138,24 @@ const Privacy = () => {
             <h2 className="text-2xl font-semibold text-teal-text mb-4">4. Legal Basis for Processing (GDPR)</h2>
             <p className="text-foreground leading-relaxed mb-2">We process your personal data under the following legal bases:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Contractual Necessity</strong> - Processing is necessary to perform our contract with you (providing the Service)</li>
-              <li><strong>Legitimate Interests</strong> - We have legitimate interests in improving our Service, preventing fraud, and ensuring security</li>
-              <li><strong>Consent</strong> - Where required, we obtain your explicit consent (e.g., for marketing communications)</li>
+              <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, and creating meditations you ask for</li>
+              <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
+              <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith questions described below. You can withdraw consent at any time</li>
               <li><strong>Legal Obligation</strong> - To comply with legal requirements</li>
             </ul>
             <p className="text-foreground leading-relaxed">
               <strong>Sensitive information in meditation prompts.</strong> What you type in a meditation prompt may reveal information about your religious beliefs or your health. We use this text only to generate your meditation and for the analytics described in Section 3. Please do not include names or other details that identify you or other people. You can ask us to delete your prompts at any time by contacting us (see Section 14).
             </p>
             {/*
-              TODO(Josh): confirm the UK GDPR Article 9 condition for processing the
-              faith-related onboarding answers (special category data) with your own
-              legal advice, then state it in the paragraph below. ICO guidance points
-              to explicit consent for a company like Agape Labs Ltd; if so, the app
-              needs a clear consent step before these questions. Deliberately left
-              unstated here until confirmed.
+              Relies on the explicit consent checkbox on the onboarding Welcome screen
+              (Rhema · Onboarding design, E.3). Do not publish this wording until that
+              checkbox is live in the app.
             */}
             <p className="text-foreground leading-relaxed mt-4">
-              <strong>Information about your faith.</strong> Some onboarding questions (see Section 2.5), such as where you are in your walk with Jesus and what's on your heart, can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We collect these answers to suggest a plan that suits you and to understand and improve Rhema, and we share them only with the service providers listed in Section 6. Where the app lets you skip a question, answering is optional. You can ask us to delete your answers at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
+              <strong>Information about your faith.</strong> Three optional onboarding questions (see Section 2.5) can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We only ask these questions, and only store and use your answers, if you give your <strong>explicit consent</strong> by ticking a box that is separate from signing up and unticked to begin with. If you leave it unticked, we skip those questions and you can use all of Rhema in the same way.
+            </p>
+            <p className="text-foreground leading-relaxed mt-4">
+              With your consent, we use your answers to suggest a plan that suits you and to understand and improve Rhema, including through PostHog, our analytics provider. We share them only with the service providers listed in Section 6, and never for advertising. You can withdraw your consent at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will then delete your faith answers from our database and ask PostHog to delete them too. Withdrawing does not affect anything we did before you withdrew.
             </p>
           </section>
 
@@ -178,7 +182,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Supabase</strong> - Our database and account sign-in. Stores your account, onboarding answers, plans and progress, and "Can't afford Pro?" requests.</li>
               <li><strong>Google and Apple (Sign-In)</strong> - Let you sign in with your Google account or Apple ID. They share your name and email address with us.</li>
-              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers, and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
+              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers (your faith answers only if you have consented), and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
               <li><strong>RevenueCat</strong> - Manages subscriptions. Receives your account's user ID and your purchase and subscription status from Apple or Google, so we know whether to unlock Rhema Pro. Hosted in the United States.</li>
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
@@ -206,7 +210,7 @@ const Privacy = () => {
               <li>Other legally approved transfer mechanisms</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              In particular, <strong>PostHog</strong> (analytics and session replay) and <strong>RevenueCat</strong> (subscriptions) process your data in the United States.
+              In particular, <strong>PostHog</strong> (analytics and session replay) and <strong>RevenueCat</strong> (subscriptions) process your data in the United States. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
             </p>
           </section>
 
@@ -216,8 +220,10 @@ const Privacy = () => {
               We retain your personal data only for as long as necessary to fulfill the purposes outlined in this Privacy Policy:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Account Data</strong> - Retained while your account is active and for up to 90 days after account deletion</li>
-              <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes</li>
+              <li><strong>Account Data</strong> - Retained while your account is active. You can delete your account at any time in the app (Profile, then Delete account). This removes your account and the data linked to it from our database straight away; copies in backups are removed within 90 days</li>
+              <li><strong>Faith Answers</strong> - Retained only while your consent stands. Deleted when you withdraw consent or delete your account</li>
+              <li><strong>"Can't afford Pro?" Requests</strong> - Retained while we review your request and for as long as any free Pro access we give you lasts</li>
+              <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes. Deleting your account in the app does not automatically remove analytics data held by PostHog; email us and we will delete it</li>
               <li><strong>Legal Requirements</strong> - Some data may be retained longer if required by law</li>
             </ul>
           </section>
@@ -271,7 +277,10 @@ const Privacy = () => {
             </div>
 
             <p className="text-foreground leading-relaxed mt-4">
-              To exercise any of these rights, please contact us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will respond to your request within 30 days.
+              To exercise any of these rights, please contact us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will respond to your request within one month.
+            </p>
+            <p className="text-foreground leading-relaxed mt-4">
+              <strong>Automated decisions.</strong> Rhema uses your answers to suggest a plan, and you can always choose a different one. We do not make any decisions about you by automated means that have legal or similarly significant effects.
             </p>
           </section>
 
