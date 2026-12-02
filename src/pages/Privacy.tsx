@@ -8,7 +8,7 @@ const Privacy = () => {
         <div className="prose prose-slate max-w-none">
           <h1 className="text-4xl font-bold text-teal-text mb-2 font-serif">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">
-            Last Updated: 1 December 2026
+            Last Updated: 2 December 2026
           </p>
 
           <section className="mb-8">
@@ -162,7 +162,7 @@ const Privacy = () => {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-teal-text mb-4">5. Data Storage and Security</h2>
             <p className="text-foreground leading-relaxed mb-4">
-              Your data is stored securely using <strong>Supabase</strong>, a secure cloud database platform. We implement industry-standard security measures including:
+              Your data is stored securely using <strong>Supabase</strong>, a secure cloud database platform, on servers in London, United Kingdom. We implement industry-standard security measures including:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Encryption in transit (TLS/SSL)</li>
@@ -187,7 +187,7 @@ const Privacy = () => {
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
               <li><strong>Google Gemini</strong> - The AI model that creates meditations. Receives the text you type when you ask for a meditation, and returns suggested verses and a theme.</li>
-              <li><strong>API.Bible</strong> - Provides Bible text for some translations. We request passages from it; no personal data is sent.</li>
+              <li><strong>API.Bible</strong> - Provides Bible text for some translations. When you read one of these translations, the app tells API.Bible that the text was displayed, as its publishers' licences require. This includes your device's identifier (an ID the app store provides to the app) and a random session ID, but not your name, email address or account ID. Hosted in the United States.</li>
             </ul>
             <p className="text-foreground leading-relaxed mb-2">We may also share your data:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
@@ -220,7 +220,7 @@ const Privacy = () => {
               We retain your personal data only for as long as necessary to fulfill the purposes outlined in this Privacy Policy:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Account Data</strong> - Retained while your account is active. You can delete your account at any time in the app (Profile, then Delete account). This removes your account and the data linked to it from our database straight away; copies in backups are removed within 90 days</li>
+              <li><strong>Account Data</strong> - Retained while your account is active. You can delete your account at any time in the app (Profile, then Delete account). This removes your account, your sign-in and the data linked to it from our database straight away; copies in backups are removed within 90 days. Subscription records held by Apple, Google and RevenueCat are kept by them for their own legal and billing purposes; email us if you would like us to ask RevenueCat to delete yours</li>
               <li><strong>Faith Answers</strong> - Retained only while your consent stands. Deleted when you withdraw consent or delete your account</li>
               <li><strong>"Can't afford Pro?" Requests</strong> - Retained while we review your request and for as long as any free Pro access we give you lasts</li>
               <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes. Deleting your account in the app does not automatically remove analytics data held by PostHog; email us and we will delete it</li>
@@ -329,7 +329,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Posting the updated policy with a new "Last Updated" date</li>
               <li>Sending you an email notification (for significant changes)</li>
-              <li>Displaying an in-app notification</li>
+              <li>Where appropriate, telling you in the app</li>
             </ul>
             <p className="text-foreground leading-relaxed">
               Your continued use of the Service after changes constitutes acceptance of the updated Privacy Policy.
