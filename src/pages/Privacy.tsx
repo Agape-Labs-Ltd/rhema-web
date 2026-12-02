@@ -8,7 +8,7 @@ const Privacy = () => {
         <div className="prose prose-slate max-w-none">
           <h1 className="text-4xl font-bold text-teal-text mb-2 font-serif">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">
-            Last Updated: 8 October 2026
+            Last Updated: 2 December 2026
           </p>
 
           <section className="mb-8">
@@ -72,7 +72,51 @@ const Privacy = () => {
               <li>App usage statistics (features used, session duration)</li>
               <li>Error logs and crash reports for app stability</li>
               <li>IP address and general location (country level)</li>
+              <li><strong>Session replay recordings</strong> - A recording of the in-app screens you see and the taps you make during your first session in the app, made with PostHog. All text and images are hidden in these recordings, so they show the layout of each screen but not what you read or type. We use them to see where people get stuck when getting started.</li>
             </ul>
+
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.5 Onboarding Questionnaire</h3>
+            <p className="text-foreground leading-relaxed mb-2">When you first set up Rhema, we ask a few questions so we can suggest a plan that suits you. Everyone is asked about:</p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>What draws you to Rhema</li>
+              <li>How many Bible verses you already know</li>
+              <li>What's on your heart in this season, which we use to suggest a starter plan</li>
+              <li>What gets in the way of memorising Scripture</li>
+              <li>The pace you'd like to go at</li>
+              <li>Your preferred Bible translation</li>
+              <li>Where you heard about Rhema</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-2">Only if you tick the optional box agreeing to it, we also collect:</p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>Where you are in your walk with Jesus</li>
+              <li>Whether you prayed the short prayer before your first day</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-4">
+              Your answers are stored with your account in Supabase and sent to PostHog, our analytics provider, so we can suggest a plan, understand who uses Rhema and improve the app. The second group is about your faith; please see "Information about your faith" in Section 4. Most questions can be skipped.
+            </p>
+
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.6 Plans, Progress and Reminders</h3>
+            <p className="text-foreground leading-relaxed mb-2">To run the app and keep your place, we store:</p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>The plans you start, pause or finish, and your progress through each day</li>
+              <li>Your memorisation progress, including verses in your Vault and how well you know them</li>
+              <li>Your results in practice games</li>
+              <li>The state of your tree (for example, whether you have planted it and how it is growing)</li>
+              <li>The reminder times you choose</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-4">
+              We also send events about this activity to PostHog so we can see which parts of the app help people most.
+            </p>
+
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.7 Subscription Information</h3>
+            <p className="text-foreground leading-relaxed mb-4">
+              If you subscribe to Rhema Pro, we receive your subscription status (for example, whether you are on a free trial, which plan you chose, and when it renews or ends) from Apple or Google through RevenueCat. We never see or store your card or bank details.
+            </p>
+
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.8 "Can't afford Pro?" Requests</h3>
+            <p className="text-foreground leading-relaxed mb-4">
+              If you apply for free access to Rhema Pro, we collect your name, country, email address, the situation you choose, and any message you add. We store this in Supabase so we can review your request and reply to you. We record in PostHog that a request was sent and which situation was chosen, but not your name, email address or message.
+            </p>
           </section>
 
           <section className="mb-8">
@@ -86,7 +130,7 @@ const Privacy = () => {
               <li><strong>Analytics</strong> - To understand how users interact with our app and improve features, including reviewing the text of meditation prompts to understand what users ask for</li>
               <li><strong>Security</strong> - To detect, prevent, and address technical issues, fraud, and abuse</li>
               <li><strong>Legal Compliance</strong> - To comply with applicable laws and regulations</li>
-              <li><strong>Future Subscription Management</strong> - To manage billing and subscriptions when we transition from beta to paid model</li>
+              <li><strong>Subscription Management</strong> - To unlock Rhema Pro for subscribers and to review requests for free Pro access</li>
             </ul>
           </section>
 
@@ -94,20 +138,31 @@ const Privacy = () => {
             <h2 className="text-2xl font-semibold text-teal-text mb-4">4. Legal Basis for Processing (GDPR)</h2>
             <p className="text-foreground leading-relaxed mb-2">We process your personal data under the following legal bases:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Contractual Necessity</strong> - Processing is necessary to perform our contract with you (providing the Service)</li>
-              <li><strong>Legitimate Interests</strong> - We have legitimate interests in improving our Service, preventing fraud, and ensuring security</li>
-              <li><strong>Consent</strong> - Where required, we obtain your explicit consent (e.g., for marketing communications)</li>
+              <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, and creating meditations you ask for</li>
+              <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
+              <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith question described below. You can withdraw consent at any time</li>
               <li><strong>Legal Obligation</strong> - To comply with legal requirements</li>
             </ul>
             <p className="text-foreground leading-relaxed">
               <strong>Sensitive information in meditation prompts.</strong> What you type in a meditation prompt may reveal information about your religious beliefs or your health. We use this text only to generate your meditation and for the analytics described in Section 3. Please do not include names or other details that identify you or other people. You can ask us to delete your prompts at any time by contacting us (see Section 14).
+            </p>
+            {/*
+              Relies on the explicit consent checkbox on the onboarding Welcome screen
+              (Rhema · Onboarding design, E.3). Do not publish this wording until that
+              checkbox is live in the app.
+            */}
+            <p className="text-foreground leading-relaxed mt-4">
+              <strong>Information about your faith.</strong> Where you are in your walk with Jesus, and whether you prayed the short prayer before your first day (see Section 2.5), can reveal your religious beliefs. UK data protection law treats this as "special category" data and gives it extra protection. We only ask that question, and only store and use these answers, if you give your <strong>explicit consent</strong> by ticking a box that is separate from signing up and unticked to begin with. If you leave it unticked, we skip that question, don't record whether you prayed, and you can use all of Rhema in the same way.
+            </p>
+            <p className="text-foreground leading-relaxed mt-4">
+              With your consent, we use these answers to tailor Rhema to you and to understand the community we serve and improve Rhema, including through PostHog, our analytics provider. We share them only with the service providers listed in Section 6, and never for advertising. You can withdraw your consent at any time by emailing <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will then delete your faith answers from our database and ask PostHog to delete them too. Withdrawing does not affect anything we did before you withdrew.
             </p>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-teal-text mb-4">5. Data Storage and Security</h2>
             <p className="text-foreground leading-relaxed mb-4">
-              Your data is stored securely using <strong>Supabase</strong>, a secure cloud database platform. We implement industry-standard security measures including:
+              Your data is stored securely using <strong>Supabase</strong>, a secure cloud database platform, on servers in London, United Kingdom. We implement industry-standard security measures including:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Encryption in transit (TLS/SSL)</li>
@@ -123,9 +178,19 @@ const Privacy = () => {
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-teal-text mb-4">6. Data Sharing and Third Parties</h2>
-            <p className="text-foreground leading-relaxed mb-2">We may share your data with:</p>
+            <p className="text-foreground leading-relaxed mb-2">We use the following service providers to run Rhema. Each one only processes your data to provide its service to us:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Service Providers</strong> - Supabase (database and authentication), Google (OAuth), Apple (Sign-In), Google Gemini (AI model that generates meditations from your prompts), PostHog (product analytics, including storing meditation prompts, summaries of AI results and error messages, and using automated AI tools to summarise and group them)</li>
+              <li><strong>Supabase</strong> - Our database and account sign-in. Stores your account, onboarding answers, plans and progress, and "Can't afford Pro?" requests.</li>
+              <li><strong>Google and Apple (Sign-In)</strong> - Let you sign in with your Google account or Apple ID. They share your name and email address with us.</li>
+              <li><strong>PostHog</strong> - Product analytics and session replay. Receives events about how you use the app, device information, your account's user ID, name and email address, your onboarding answers (your faith answer only if you have consented), and recordings of your first session's in-app screens (with all text and images hidden). It also stores meditation prompts, summaries of AI results and error messages, and uses automated AI tools to summarise and group them. We use it to understand how Rhema is used and to improve it. Hosted in the United States.</li>
+              <li><strong>RevenueCat</strong> - Manages subscriptions. Receives your account's user ID and your purchase and subscription status from Apple or Google, so we know whether to unlock Rhema Pro. Hosted in the United States.</li>
+              <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
+              <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
+              <li><strong>Google Gemini</strong> - The AI model that creates meditations. Receives the text you type when you ask for a meditation, and returns suggested verses and a theme.</li>
+              <li><strong>API.Bible</strong> - Provides Bible text for some translations. When you read one of these translations, the app tells API.Bible that the text was displayed, as its publishers' licences require. This includes your device's identifier (an ID the app store provides to the app) and a random session ID, but not your name, email address or account ID. Hosted in the United States.</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-2">We may also share your data:</p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Legal Requirements</strong> - When required by law, court order, or governmental authority</li>
               <li><strong>Business Transfers</strong> - In connection with a merger, acquisition, or sale of assets (with notice to you)</li>
             </ul>
@@ -144,6 +209,9 @@ const Privacy = () => {
               <li>Adequacy decisions for countries with equivalent data protection</li>
               <li>Other legally approved transfer mechanisms</li>
             </ul>
+            <p className="text-foreground leading-relaxed">
+              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations) and <strong>API.Bible</strong> (Bible text) process your data in the United States. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
+            </p>
           </section>
 
           <section className="mb-8">
@@ -152,8 +220,10 @@ const Privacy = () => {
               We retain your personal data only for as long as necessary to fulfill the purposes outlined in this Privacy Policy:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Account Data</strong> - Retained while your account is active and for up to 90 days after account deletion</li>
-              <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes</li>
+              <li><strong>Account Data</strong> - Retained while your account is active. You can delete your account at any time in the app (Profile, then Delete account). This removes your account, your sign-in and the data linked to it from our database straight away; copies in backups are removed within 90 days. Subscription records held by Apple, Google and RevenueCat are kept by them for their own legal and billing purposes; email us if you would like us to ask RevenueCat to delete yours</li>
+              <li><strong>Faith Answers</strong> - Retained only while your consent stands. Deleted when you withdraw consent or delete your account</li>
+              <li><strong>"Can't afford Pro?" Requests</strong> - Retained while we review your request and for as long as any free Pro access we give you lasts</li>
+              <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes. Deleting your account in the app does not automatically remove analytics data held by PostHog; email us and we will delete it</li>
               <li><strong>Legal Requirements</strong> - Some data may be retained longer if required by law</li>
             </ul>
           </section>
@@ -207,7 +277,10 @@ const Privacy = () => {
             </div>
 
             <p className="text-foreground leading-relaxed mt-4">
-              To exercise any of these rights, please contact us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will respond to your request within 30 days.
+              To exercise any of these rights, please contact us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>. We will respond to your request within one month.
+            </p>
+            <p className="text-foreground leading-relaxed mt-4">
+              <strong>Automated decisions.</strong> Rhema uses your answers to suggest a plan, and you can always choose a different one. We do not make any decisions about you by automated means that have legal or similarly significant effects.
             </p>
           </section>
 
@@ -218,11 +291,12 @@ const Privacy = () => {
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Local storage for app preferences and session management</li>
-              <li>Analytics tools to understand app usage patterns</li>
+              <li>Analytics with <strong>PostHog</strong>, which records events about how you use the app and links them to your account</li>
+              <li>Session replay with <strong>PostHog</strong>, which records the in-app screens you see and the taps you make during your first session, with all text and images hidden</li>
               <li>Authentication tokens to maintain your logged-in session</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              You can control some of these through your device settings, though disabling certain features may limit app functionality.
+              You can control some of these through your device settings, though disabling certain features may limit app functionality. There is currently no setting in the app to turn off analytics or session replay. If you would like us to stop analytics and session replay for your account, or to delete the analytics data we hold about you, email us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
             </p>
           </section>
 
@@ -234,15 +308,16 @@ const Privacy = () => {
           </section>
 
           <section className="mb-8">
-            <h2 className="text-2xl font-semibold text-teal-text mb-4">12. Beta Service and Future Subscription Model</h2>
+            <h2 className="text-2xl font-semibold text-teal-text mb-4">12. Rhema Pro Subscriptions</h2>
             <p className="text-foreground leading-relaxed mb-4">
-              Rhema is currently in <strong>beta testing</strong> and is provided free of charge. We plan to transition to a subscription-based model for full release. When this occurs:
+              Rhema is free to use. <strong>Rhema Pro</strong> is an optional subscription that unlocks extra features:
             </p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li>We will notify you in advance of any changes to pricing</li>
-              <li>Beta users may receive special pricing or grandfathered terms</li>
-              <li>We may collect payment information through secure third-party payment processors</li>
-              <li>Additional terms related to billing and subscriptions will apply</li>
+              <li>You can choose a monthly or yearly subscription, with a free trial where one is offered</li>
+              <li>Payments are taken and billed by Apple (App Store) or Google (Google Play), not by us. We never see your card details</li>
+              <li>You can manage or cancel your subscription at any time in your Apple ID or Google Play account settings</li>
+              <li>If you don't subscribe, or your subscription ends, you can keep using the free version of Rhema</li>
+              <li>If you can't afford Pro, you can apply for free access from the "Can't afford Pro?" option in the app. See Section 2.8 for what we collect when you apply</li>
             </ul>
           </section>
 
@@ -254,7 +329,7 @@ const Privacy = () => {
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li>Posting the updated policy with a new "Last Updated" date</li>
               <li>Sending you an email notification (for significant changes)</li>
-              <li>Displaying an in-app notification</li>
+              <li>Where appropriate, telling you in the app</li>
             </ul>
             <p className="text-foreground leading-relaxed">
               Your continued use of the Service after changes constitutes acceptance of the updated Privacy Policy.
