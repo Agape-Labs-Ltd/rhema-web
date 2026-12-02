@@ -210,7 +210,7 @@ const Privacy = () => {
               <li>Other legally approved transfer mechanisms</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              In particular, <strong>PostHog</strong> (analytics and session replay) and <strong>RevenueCat</strong> (subscriptions) process your data in the United States. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
+              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations) and <strong>API.Bible</strong> (Bible text) process your data in the United States. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
             </p>
           </section>
 
