@@ -1,7 +1,7 @@
-import RhemaLanding from "@/components/RhemaLanding";
+import LandingB from "@/components/landing/LandingB";
 
 const Index = () => {
-  return <RhemaLanding />;
+  return <LandingB />;
 };
 
 export default Index;
