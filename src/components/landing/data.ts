@@ -13,10 +13,27 @@ import treeGinseng from "@/assets/landing/gc1.webp";
 import treeRose from "@/assets/landing/rc1.webp";
 import treePomegranate from "@/assets/landing/pc1.webp";
 
-export const APP_STORE_URL =
-  "https://apps.apple.com/gb/app/rhema-memorise-and-meditate/id6750488143";
-export const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.agape.rhema&pcampaignid=web_share";
+/** Where a store link sits on the site. Becomes the store campaign name. */
+export type Placement = "hero" | "closing" | "try_verse" | "quiz_score";
+
+// App Store Connect campaign link: installs show per `ct` under
+// App Analytics → Acquisition → Campaigns. `pt` is Agape Labs' provider token.
+const APP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6750488143";
+const APP_STORE_PROVIDER_TOKEN = "127737382";
+
+/** App Store link tagged so App Store Connect credits installs to this button. */
+export const appStoreUrl = (placement: Placement) =>
+  `${APP_STORE_BASE}?pt=${APP_STORE_PROVIDER_TOKEN}&ct=web-${placement}&mt=8`;
+
+// Google Play reads UTM tags from the `referrer` parameter (URL-encoded);
+// Play Console shows installs per utm_source / utm_campaign.
+const PLAY_STORE_BASE = "https://play.google.com/store/apps/details?id=com.agape.rhema";
+
+/** Google Play link tagged so Play Console credits installs to this button. */
+export const playStoreUrl = (placement: Placement) => {
+  const referrer = `utm_source=rhema-app.com&utm_medium=website&utm_campaign=web-${placement}`;
+  return `${PLAY_STORE_BASE}&referrer=${encodeURIComponent(referrer)}`;
+};
 
 /** "How a day works": copy from the 2.0 App Store screenshots. */
 export const DAY_STEPS = [

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, Check, RotateCcw } from "lucide-react";
-import { APP_STORE_URL } from "./data";
+import { appStoreUrl } from "./data";
 import { trackStoreClick } from "@/lib/analytics";
 
 /** Three well-known verses (BSB), each with one word to fill in. */
@@ -46,7 +46,7 @@ const TryVerse = () => {
         <p className="lb-display lb-try-done">Three verses closer to by heart.</p>
         <p className="lb-try-done-sub">Rhema brings each one back just before you’d forget it.</p>
         <div className="lb-try-actions">
-          <a className="lb-btn lb-btn-primary lb-btn-sm" href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackStoreClick("app_store", "try_verse")}>
+          <a className="lb-btn lb-btn-primary lb-btn-sm" href={appStoreUrl("try_verse")} target="_blank" rel="noopener noreferrer" onClick={() => trackStoreClick("app_store", "try_verse")}>
             Keep going in the app
           </a>
           <button type="button" className="lb-try-link" onClick={restart}>

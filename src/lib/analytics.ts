@@ -1,4 +1,5 @@
 import posthog from "posthog-js";
+import type { Placement } from "@/components/landing/data";
 
 // Same PostHog project as the Rhema app. This is a public project token
 // (it can only send events), the same one shipped inside the app.
@@ -45,7 +46,7 @@ export function initAnalytics() {
 export type Store = "app_store" | "google_play";
 
 /** A visitor clicked a link to the App Store or Google Play. */
-export function trackStoreClick(store: Store, placement: string) {
+export function trackStoreClick(store: Store, placement: Placement) {
   if (!started) return;
   posthog.capture("store_cta_clicked", { store, placement });
 }
