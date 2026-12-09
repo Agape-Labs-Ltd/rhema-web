@@ -16,13 +16,19 @@ import treePomegranate from "@/assets/landing/pc1.webp";
 /** Where a store link sits on the site. Becomes the store campaign name. */
 export type Placement = "hero" | "closing" | "try_verse" | "quiz_score";
 
+/**
+ * Store campaign: a button placement, or `get` / `get-<source>` for the
+ * rhema-app.com/get redirect link (e.g. /get?c=instagram → get-instagram).
+ */
+export type Campaign = Placement | "get" | `get-${string}`;
+
 // App Store Connect campaign link: installs show per `ct` under
 // App Analytics → Acquisition → Campaigns. `pt` is Agape Labs' provider token.
 const APP_STORE_BASE = "https://apps.apple.com/app/apple-store/id6750488143";
 const APP_STORE_PROVIDER_TOKEN = "127737382";
 
 /** App Store link tagged so App Store Connect credits installs to this button. */
-export const appStoreUrl = (placement: Placement) =>
+export const appStoreUrl = (placement: Campaign) =>
   `${APP_STORE_BASE}?pt=${APP_STORE_PROVIDER_TOKEN}&ct=web-${placement}&mt=8`;
 
 // Google Play reads UTM tags from the `referrer` parameter (URL-encoded);
@@ -30,7 +36,7 @@ export const appStoreUrl = (placement: Placement) =>
 const PLAY_STORE_BASE = "https://play.google.com/store/apps/details?id=com.agape.rhema";
 
 /** Google Play link tagged so Play Console credits installs to this button. */
-export const playStoreUrl = (placement: Placement) => {
+export const playStoreUrl = (placement: Campaign) => {
   const referrer = `utm_source=rhema-app.com&utm_medium=website&utm_campaign=web-${placement}`;
   return `${PLAY_STORE_BASE}&referrer=${encodeURIComponent(referrer)}`;
 };
