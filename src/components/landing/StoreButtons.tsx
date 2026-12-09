@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { APP_STORE_URL, PLAY_STORE_URL } from "./data";
+import { trackStoreClick } from "@/lib/analytics";
 
 const AppleIcon = () => (
   <svg aria-hidden="true" width="20" height="20" viewBox="0 0 814 1000" fill="currentColor">
@@ -24,18 +25,21 @@ const PlayIcon = () => {
   );
 };
 
-/** App Store + Google Play pills. `tone="light"` is for dark backgrounds. */
-const StoreButtons = ({ tone = "dark" }: { tone?: "dark" | "light" }) => {
+/**
+ * App Store + Google Play pills. `tone="light"` is for dark backgrounds.
+ * `placement` names where on the page they sit, for click analytics.
+ */
+const StoreButtons = ({ tone = "dark", placement }: { tone?: "dark" | "light"; placement: string }) => {
   const cls = tone === "dark" ? "lb-btn lb-btn-primary lb-store" : "lb-btn lb-btn-white lb-store";
   return (
     <div className="lb-stores">
-      <a className={cls} href={APP_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <a className={cls} href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackStoreClick("app_store", placement)}>
         <AppleIcon />
         <span className="lb-st">
           <small>Download on the</small>App Store
         </span>
       </a>
-      <a className={cls} href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">
+      <a className={cls} href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackStoreClick("google_play", placement)}>
         <PlayIcon />
         <span className="lb-st">
           <small>Get it on</small>Google Play

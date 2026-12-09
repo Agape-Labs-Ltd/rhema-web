@@ -4,6 +4,7 @@ import { ArrowLeft, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { LeaderboardList } from "./LeaderboardList";
 import { useState, useEffect } from "react";
+import { trackStoreClick } from "@/lib/analytics";
 
 interface ScoreScreenProps {
   score: number;
@@ -210,7 +211,7 @@ export const ScoreScreen = ({ score, leaderboard, onPlayAgain, onSaveScore }: Sc
 
         {/* Secondary CTAs */}
         <div className="space-y-3 pt-2">
-          <a href="https://apps.apple.com/gb/app/rhema-memorise-and-meditate/id6750488143" target="_blank" rel="noopener noreferrer" className="block">
+          <a href="https://apps.apple.com/gb/app/rhema-memorise-and-meditate/id6750488143" target="_blank" rel="noopener noreferrer" className="block" onClick={() => trackStoreClick("app_store", "quiz_score")}>
             <Button size="lg" variant="outline" className="w-full h-12 text-base font-semibold">
               Download Full App
             </Button>

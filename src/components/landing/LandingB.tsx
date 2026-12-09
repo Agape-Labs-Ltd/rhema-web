@@ -46,7 +46,7 @@ const Hero = () => (
     </p>
 
     <div className="lb-hero-actions lb-rise lb-r4">
-      <StoreButtons />
+      <StoreButtons placement="hero" />
       <div className="lb-proof">
         <span className="lb-rating">
           <b className="lb-display">4.8</b>
@@ -164,7 +164,7 @@ const Closing = () => (
     <div className="lb-over lb-wrap lb-closing-row">
       <p className="lb-label lb-label-art">Psalm 119:97</p>
       <p className="lb-scripture lb-closing-verse">“Oh, how I love Your law! All day long it is my meditation.”</p>
-      <StoreButtons tone="light" />
+      <StoreButtons tone="light" placement="closing" />
     </div>
   </section>
 );
