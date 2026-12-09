@@ -47,6 +47,10 @@ jobs:
         run: |
           if [ -f dist/index.html ]; then cp dist/index.html dist/terms.html; fi
 
+      - name: Serve /get with a 200 (store redirect link)
+        run: |
+          if [ -f dist/index.html ]; then mkdir -p dist/get && cp dist/index.html dist/get/index.html; fi
+
       - name: Disable Jekyll processing
         run: |
           touch dist/.nojekyll

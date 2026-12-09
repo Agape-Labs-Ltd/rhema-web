@@ -1,5 +1,5 @@
 import posthog from "posthog-js";
-import type { Placement } from "@/components/landing/data";
+import type { Campaign } from "@/components/landing/data";
 
 // Same PostHog project as the Rhema app. This is a public project token
 // (it can only send events), the same one shipped inside the app.
@@ -46,7 +46,20 @@ export function initAnalytics() {
 export type Store = "app_store" | "google_play";
 
 /** A visitor clicked a link to the App Store or Google Play. */
-export function trackStoreClick(store: Store, placement: Placement) {
+export function trackStoreClick(store: Store, placement: Campaign) {
   if (!started) return;
   posthog.capture("store_cta_clicked", { store, placement });
+}
+
+/**
+ * A phone on rhema-app.com/get is being sent straight to its store. Sent
+ * immediately by beacon so it survives the page unloading.
+ */
+export function trackStoreRedirect(store: Store, campaign: Campaign) {
+  if (!started) return;
+  posthog.capture(
+    "store_redirect",
+    { store, campaign },
+    { send_instantly: true, transport: "sendBeacon" },
+  );
 }

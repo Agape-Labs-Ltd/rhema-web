@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { appStoreUrl, playStoreUrl, type Placement } from "./data";
+import { appStoreUrl, playStoreUrl, type Campaign } from "./data";
 import { trackStoreClick } from "@/lib/analytics";
 
 const AppleIcon = () => (
@@ -29,7 +29,7 @@ const PlayIcon = () => {
  * App Store + Google Play pills. `tone="light"` is for dark backgrounds.
  * `placement` names where on the page they sit, for click analytics.
  */
-const StoreButtons = ({ tone = "dark", placement }: { tone?: "dark" | "light"; placement: Placement }) => {
+const StoreButtons = ({ tone = "dark", placement }: { tone?: "dark" | "light"; placement: Campaign }) => {
   const cls = tone === "dark" ? "lb-btn lb-btn-primary lb-store" : "lb-btn lb-btn-white lb-store";
   return (
     <div className="lb-stores">
