@@ -8,7 +8,7 @@ const Privacy = () => {
         <div className="prose prose-slate max-w-none">
           <h1 className="text-4xl font-bold text-teal-text mb-2 font-serif">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">
-            Last Updated: 2 December 2026
+            Last Updated: 9 December 2026
           </p>
 
           <section className="mb-8">
@@ -116,6 +116,13 @@ const Privacy = () => {
             <h3 className="text-xl font-semibold text-foreground mb-3">2.8 "Can't afford Pro?" Requests</h3>
             <p className="text-foreground leading-relaxed mb-4">
               If you apply for free access to Rhema Pro, we collect your name, country, email address, the situation you choose, and any message you add. We store this in Supabase so we can review your request and reply to you. We record in PostHog that a request was sent and which situation was chosen, but not your name, email address or message.
+            </p>
+          </section>
+
+          <section className="mb-8">
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.9 Our Website</h3>
+            <p className="text-foreground leading-relaxed mb-4">
+              When you visit rhema-app.com, we use PostHog to count visits without cookies. We record which pages you view, the website that sent you, your browser and device type, and whether you tap a link to the App Store or Google Play. Nothing is stored on your device, and visits are not linked to a Rhema account. To tell visitors apart, PostHog turns your IP address and browser details into a code mixed with a random value it deletes every day, so we cannot follow you from one day to the next. Your IP address is then discarded and is not used to look up your location.
             </p>
           </section>
 
@@ -295,6 +302,9 @@ const Privacy = () => {
               <li>Session replay with <strong>PostHog</strong>, which records the in-app screens you see and the taps you make during your first session, with all text and images hidden</li>
               <li>Authentication tokens to maintain your logged-in session</li>
             </ul>
+            <p className="text-foreground leading-relaxed mb-4">
+              Our website, rhema-app.com, does not set cookies or store anything on your device. It counts visits with PostHog in cookieless mode, as described in Section 2.9.
+            </p>
             <p className="text-foreground leading-relaxed">
               You can control some of these through your device settings, though disabling certain features may limit app functionality. There is currently no setting in the app to turn off analytics or session replay. If you would like us to stop analytics and session replay for your account, or to delete the analytics data we hold about you, email us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
             </p>
