@@ -1,5 +1,6 @@
 import posthog from "posthog-js";
 import type { Campaign } from "@/components/landing/data";
+import { currentVisitor } from "@/lib/visitor";
 
 // Same PostHog project as the Rhema app. This is a public project token
 // (it can only send events), the same one shipped inside the app.
@@ -40,7 +41,9 @@ export function initAnalytics() {
     disable_surveys: true,
     advanced_disable_flags: true,
   });
-  posthog.register({ site: "rhema-web" });
+  // in_app_browser and visitor_kind go on every event, so reports can count
+  // Meta's automated link checks apart from people (see lib/visitor.ts).
+  posthog.register({ site: "rhema-web", ...currentVisitor() });
 }
 
 export type Store = "app_store" | "google_play";
