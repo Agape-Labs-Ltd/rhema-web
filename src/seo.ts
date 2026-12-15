@@ -40,7 +40,7 @@ export type PageMeta = {
 export const PAGES: PageMeta[] = [
   {
     path: "/",
-    title: "Rhema: Bible Memory & Scripture Meditation App",
+    title: "Rhema: Bible Memory & Meditation App",
     description:
       "Memorise Bible verses and meditate on Scripture in a few minutes a day. Guided plans, spaced repetition and a tree that grows as you do. Free on iPhone and Android.",
   },
@@ -137,7 +137,7 @@ export function homeStructuredData() {
     "@type": "MobileApplication",
     "@id": `${SITE_URL}/#app`,
     name: "Rhema",
-    alternateName: "Rhema: Bible Memory & Meditation",
+    alternateName: "Rhema: Bible Memory & Meditation App",
     url: `${SITE_URL}/`,
     description: PAGES[0].description,
     applicationCategory: "LifestyleApplication",

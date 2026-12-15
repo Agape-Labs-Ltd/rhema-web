@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Crown } from "lucide-react";
+import { Crown, Menu, X } from "lucide-react";
 import logo from "@/assets/rhema_logo_light.svg";
 import logoDark from "@/assets/landing/rhema-logo-dark.svg";
 import foyer from "@/assets/landing/foyer.jpg";
@@ -17,27 +18,67 @@ import "./landing.css";
 
 const STARS = Array.from({ length: 5 });
 
-const Nav = () => (
-  <header className="lb-nav">
-    <div className="lb-wrap lb-nav-row">
-      <Link to="/" aria-label="Rhema home">
-        <img src={logo} alt="Rhema" className="lb-logo" />
-      </Link>
-      <nav aria-label="Main" className="lb-nav-links">
-        <a href="#how">How it works</a>
-        <a href="#plans">Plans</a>
-        <a href="#tree">Your tree</a>
-        <a href="#pro">Pro</a>
-      </nav>
-      <Socials className="lb-nav-socials" />
-    </div>
-  </header>
-);
+const SECTIONS = [
+  { href: "#how", label: "How it works" },
+  { href: "#plans", label: "Plans" },
+  { href: "#tree", label: "Your tree" },
+  { href: "#pro", label: "Pro" },
+];
+
+/** Desktop: section links + social icons. Phones: both fold into a menu. */
+const Nav = () => {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  return (
+    <header className="lb-nav">
+      <div className="lb-wrap lb-nav-row">
+        <Link to="/" aria-label="Rhema home">
+          <img src={logo} alt="Rhema" className="lb-logo" />
+        </Link>
+        <nav aria-label="Main" className="lb-nav-links">
+          {SECTIONS.map((s) => (
+            <a key={s.href} href={s.href}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+        <Socials className="lb-nav-socials" />
+        <button
+          type="button"
+          className="lb-burger"
+          aria-expanded={open}
+          aria-controls="lb-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+        </button>
+      </div>
+      <div id="lb-menu" className="lb-menu" hidden={!open}>
+        <nav aria-label="Menu" className="lb-wrap lb-menu-links">
+          {SECTIONS.map((s) => (
+            <a key={s.href} href={s.href} onClick={() => setOpen(false)}>
+              {s.label}
+            </a>
+          ))}
+        </nav>
+        <Socials className="lb-wrap lb-menu-socials" size={22} />
+      </div>
+    </header>
+  );
+};
 
 const Hero = () => (
   <section id="top" className="lb-wrap lb-hero">
     <div className="lb-hero-copy">
-      <p className="lb-label lb-rise lb-r1">Memorise and meditate on Scripture</p>
+      <p className="lb-label lb-hero-eyebrow lb-rise lb-r1">Memorise and meditate on Scripture</p>
       <h1 className="lb-display lb-hero-title lb-rise lb-r2">Hide God’s word in your heart.</h1>
     </div>
 

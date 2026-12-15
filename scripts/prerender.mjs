@@ -37,6 +37,7 @@ function page(meta, body, extraHead = "") {
   html = setAttr(html, /(<meta property="og:description" content=")([^"]*)(")/, meta.description);
   html = setAttr(html, /(<meta property="og:url" content=")([^"]*)(")/, url);
   html = setAttr(html, /(<meta name="twitter:title" content=")([^"]*)(")/, meta.title);
+  html = setAttr(html, /(<meta name="twitter:description" content=")([^"]*)(")/, meta.description);
   html = setAttr(html, /(<link rel="canonical" href=")([^"]*)(")/, url);
   // A noindex page with no canonical of its own (the 404) points nowhere.
   if (meta.noindex && !meta.canonical) html = html.replace(/\n\s*<link rel="canonical"[^>]*>/, "");
