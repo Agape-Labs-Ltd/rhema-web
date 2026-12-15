@@ -250,6 +250,8 @@
 .lb-footer-brand .lb-logo { align-self: flex-start; }
 .lb-footer-links { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; }
 .lb .lb-footer a { color: #ffffff; text-decoration: none; }
+.lb-footer-socials { display: flex; align-items: center; gap: 18px; }
+.lb .lb-footer-socials a { display: inline-flex; }
 .lb .lb-footer a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 4px; }
 .lb-footer-base { padding-top: 20px; padding-bottom: 40px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: #6b6b6b; }
 .lb .lb-footer-base a { color: #a1a1a1; }
