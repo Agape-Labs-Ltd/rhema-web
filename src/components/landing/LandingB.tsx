@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Crown, Instagram } from "lucide-react";
+import { Crown } from "lucide-react";
 import logo from "@/assets/rhema_logo_light.svg";
 import logoDark from "@/assets/landing/rhema-logo-dark.svg";
 import foyer from "@/assets/landing/foyer.jpg";
@@ -184,14 +184,7 @@ const Footer = () => (
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
         <a href="mailto:team@agapelabs.co.uk">Contact</a>
-        <a
-          href="https://www.instagram.com/rhema_app_/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit Rhema on Instagram"
-        >
-          <Instagram size={18} aria-hidden="true" />
-        </a>
+        <Socials className="lb-footer-socials" size={18} />
       </nav>
     </div>
     <div className="lb-wrap lb-footer-base">
