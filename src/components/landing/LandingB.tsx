@@ -11,6 +11,7 @@ import HowADay from "./HowADay";
 import StarterPlans from "./StarterPlans";
 import TreePlatter from "./TreePlatter";
 import Faq from "./Faq";
+import Socials from "./Socials";
 import { APP_STORE_RATING } from "@/seo";
 import "./landing.css";
 
@@ -28,9 +29,7 @@ const Nav = () => (
         <a href="#tree">Your tree</a>
         <a href="#pro">Pro</a>
       </nav>
-      <a className="lb-btn lb-btn-primary lb-btn-sm lb-nav-cta" href="#get-the-app">
-        Get the app
-      </a>
+      <Socials className="lb-nav-socials" />
     </div>
   </header>
 );
@@ -61,7 +60,6 @@ const Hero = () => (
           </span>
           <span>
             <span className="lb-on-the">on the </span>App Store
-            <span className="lb-rating-count"> · {APP_STORE_RATING.count} ratings</span>
           </span>
         </span>
         <span>Free to download</span>
