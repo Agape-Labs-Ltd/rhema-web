@@ -10,6 +10,7 @@ import TryVerse from "./TryVerse";
 import HowADay from "./HowADay";
 import StarterPlans from "./StarterPlans";
 import TreePlatter from "./TreePlatter";
+import Faq from "./Faq";
 import "./landing.css";
 
 const STARS = Array.from({ length: 5 });
@@ -177,6 +178,7 @@ const Footer = () => (
         <p>Memorise Scripture and meditate on it, a few minutes a day.</p>
       </div>
       <nav aria-label="Footer" className="lb-footer-links">
+        <a href="#faq">FAQ</a>
         <Link to="/quiz">Bible Quiz</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
@@ -213,6 +215,7 @@ const LandingB = () => (
       <StarterPlans />
       <Tree />
       <Pro />
+      <Faq />
       <Closing />
     </main>
     <Footer />

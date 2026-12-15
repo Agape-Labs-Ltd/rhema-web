@@ -58,12 +58,11 @@ Tailwind with a custom theme in `tailwind.config.ts`:
 ## Deployment
 
 GitHub Actions workflow `.github/workflows/deploy.yml` runs on push to `main`/`master`:
-1. `npm ci` → `npm run build`
-2. Copies `CNAME` into `dist/`, then **manually duplicates `dist/index.html` to `dist/404.html`, `dist/privacy.html`, and `dist/terms.html`**. This is the SPA-fallback trick for GitHub Pages and, critically, so the Google Play Store crawler sees 200s at `/privacy` and `/terms` (it doesn't follow client-side routes). If you add new top-level legal/store-required pages, extend this step.
-3. Touches `dist/.nojekyll` to disable Jekyll.
-4. Publishes to the `gh-pages` branch with `force_orphan: true` and `cname: rhema-app.com`.
+1. `npm ci` → `npm run build`, which runs three steps: the client build, an SSR build of `src/entry-server.tsx` into `dist-ssr/`, then `scripts/prerender.mjs`.
+2. The prerender writes static HTML for each public page in `src/seo.ts` (`PAGES`): `dist/index.html` (with JSON-LD), `dist/quiz.html`, `dist/privacy.html`, `dist/terms.html`. GitHub Pages serves `/privacy` from `privacy.html` with a 200, which the Google Play crawler needs. `/get/index.html` and `404.html` are empty shells marked noindex. It also writes `sitemap.xml`.
+3. Copies `CNAME`, touches `dist/.nojekyll`, publishes to the `gh-pages` branch with `force_orphan: true`.
 
-If you change the routing structure or add pages that crawlers need to reach directly, update both `App.tsx` **and** the deploy workflow.
+`src/main.tsx` hydrates when the page arrived pre-rendered and renders fresh otherwise. **To add a public page:** add the route in `AppRoutes` (`App.tsx`) and an entry in `PAGES` (`src/seo.ts`); the prerender, sitemap and per-page title/canonical follow. Components must render on the server without touching `window`/`document`/`navigator` outside effects, and their first render must match on server and client (no `Math.random()`/`Date.now()` in render) or hydration fails. The landing FAQ (`FAQ` in `src/seo.ts`) feeds both the visible section and the FAQPage structured data, so keep them as one list. `public/llms.txt` is the summary for AI assistants: update it when the product facts change.
 
 ## Gotchas
 
@@ -71,4 +70,4 @@ If you change the routing structure or add pages that crawlers need to reach dir
 - **Two lockfiles exist** (`package-lock.json` and `bun.lockb`). CI uses npm — prefer `npm install` to avoid drift. Only fall back to bun if the user explicitly asks.
 - `.env` is gitignored but is not required for local dev — Supabase credentials are baked into `client.ts`.
 - The `timer_tick.mp3` file at the repo root is a duplicate of the one in `public/`; the code path uses `/timer_tick.mp3` which is served from `public/`.
-- Root catch-all route `*` serves `NotFound`, but GitHub Pages serves `404.html` (a copy of `index.html`) so the SPA can also resolve the route client-side. Both paths must agree.
+- Root catch-all route `*` serves `NotFound`; GitHub Pages serves the empty-shell `404.html` for unknown paths, which renders the route client-side.

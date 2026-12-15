@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
 import Index from "./pages/Index";
 import Get from "./pages/Get";
@@ -11,6 +11,7 @@ import Quiz from "./pages/Quiz";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import { canonicalUrl, pageFor } from "./seo";
 
 const queryClient = new QueryClient();
 
@@ -24,26 +25,61 @@ const ScrollToTop = () => {
   return null;
 };
 
-const App = () => (
+const setMeta = (selector: string, attr: string, value: string) => {
+  document.head.querySelector(selector)?.setAttribute(attr, value);
+};
+
+/** Keeps the title, description and canonical right after in-app navigation. */
+const PageMeta = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const page = pageFor(pathname);
+    document.title = page.title;
+    setMeta('meta[name="description"]', "content", page.description);
+    setMeta('link[rel="canonical"]', "href", canonicalUrl(page));
+    setMeta('meta[property="og:url"]', "content", canonicalUrl(page));
+  }, [pathname]);
+
+  return null;
+};
+
+/** Every route. Shared by the browser (BrowserRouter) and the build-time prerender (StaticRouter). */
+export const AppRoutes = () => (
+  <>
+    <ScrollToTop />
+    <PageMeta />
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/get" element={<Get />} />
+      <Route path="/quiz" element={<Quiz />} />
+      <Route path="/privacy" element={<Privacy />} />
+      <Route path="/privacy.html" element={<Privacy />} />
+      <Route path="/terms" element={<Terms />} />
+      <Route path="/terms.html" element={<Terms />} />
+      {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </>
+);
+
+export const AppProviders = ({ children }: { children: ReactNode }) => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <AuroraBackground />
-      <BrowserRouter>
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/get" element={<Get />} />
-          <Route path="/quiz" element={<Quiz />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      {children}
     </TooltipProvider>
   </QueryClientProvider>
+);
+
+const App = () => (
+  <AppProviders>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  </AppProviders>
 );
 
 export default App;

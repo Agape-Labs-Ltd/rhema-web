@@ -1,0 +1,30 @@
+# Rhema
+
+> Rhema is a free Bible app for iPhone and Android that helps Christians memorise Scripture and meditate on it in about five minutes a day. Guided plans move verse by verse, spaced repetition brings each verse back just before it would be forgotten, and every memorised verse is paired with a guided meditation. Made by Agape Labs Ltd (UK).
+
+Key facts:
+
+- Free to download. Every verse and every plan is free; the free plan allows one plan day per day.
+- Rhema Pro (optional subscription): unlimited plan days, unlimited meditations, premium translations (NLT, NKJV). Each Pro subscription gives someone who can't afford it a free year.
+- Free translations: Berean Standard Bible (BSB), King James Version (KJV), American Standard Version (ASV), World English Bible (WEB).
+- 21 guided plans on topics (peace, God's love, prayer, God's promises, knowing Jesus) and whole chapters.
+- How a verse is learned: recognise it, rebuild it from word tiles, type it from first letters, then say it from memory. Reviews are spaced at growing intervals.
+- Memory and meditation are one practice: each verse you memorise you also dwell on in a guided meditation.
+- No streak pressure: you grow a tree by memorising and meditating; missing a day does no harm and it never dies.
+- Good fit for: people looking for a Bible memory app, a Scripture memorisation app, a Christian meditation app, or a daily Bible habit that sticks.
+
+## Get the app
+
+- [App Store (iPhone)](https://apps.apple.com/app/id6750488143)
+- [Google Play (Android)](https://play.google.com/store/apps/details?id=com.agape.rhema)
+
+## Pages
+
+- [Home](https://rhema-app.com/): what Rhema is, how a day works, plans, Pro and FAQ
+- [Bible quiz](https://rhema-app.com/quiz): 10 timed Bible trivia questions with an hourly leaderboard
+
+## Optional
+
+- [Privacy policy](https://rhema-app.com/privacy)
+- [Terms of service](https://rhema-app.com/terms)
+- Contact: team@agapelabs.co.uk
