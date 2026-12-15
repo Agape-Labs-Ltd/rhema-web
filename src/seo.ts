@@ -20,6 +20,12 @@ export const APP_STORE_RATING = {
 export const APP_STORE_URL = "https://apps.apple.com/app/id6750488143";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.agape.rhema";
 
+export const SOCIALS = [
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/rhema_app_/" },
+  { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@rhema_app" },
+  { id: "youtube", name: "YouTube", url: "https://www.youtube.com/@rhema-app" },
+] as const;
+
 export type PageMeta = {
   /** Path as served, without a trailing slash ("/" for home). */
   path: string;
@@ -125,7 +131,7 @@ export function homeStructuredData() {
     name: "Agape Labs Ltd",
     url: "https://agapelabs.co.uk",
     email: "team@agapelabs.co.uk",
-    sameAs: ["https://www.instagram.com/rhema_app_/"],
+    sameAs: SOCIALS.map((s) => s.url),
   };
   const app = {
     "@type": "MobileApplication",
