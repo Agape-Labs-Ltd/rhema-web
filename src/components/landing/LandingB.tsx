@@ -11,6 +11,7 @@ import HowADay from "./HowADay";
 import StarterPlans from "./StarterPlans";
 import TreePlatter from "./TreePlatter";
 import Faq from "./Faq";
+import { APP_STORE_RATING } from "@/seo";
 import "./landing.css";
 
 const STARS = Array.from({ length: 5 });
@@ -50,15 +51,18 @@ const Hero = () => (
       <StoreButtons placement="hero" />
       <div className="lb-proof">
         <span className="lb-rating">
-          <b className="lb-display">4.8</b>
-          <span className="lb-stars" role="img" aria-label="5 stars">
+          <b className="lb-display">{APP_STORE_RATING.value.toFixed(1)}</b>
+          <span className="lb-stars" role="img" aria-label={`Rated ${APP_STORE_RATING.value.toFixed(1)} out of 5`}>
             {STARS.map((_, i) => (
               <svg key={i} aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
               </svg>
             ))}
           </span>
-          <span><span className="lb-on-the">on the </span>App Store</span>
+          <span>
+            <span className="lb-on-the">on the </span>App Store
+            <span className="lb-rating-count"> · {APP_STORE_RATING.count} ratings</span>
+          </span>
         </span>
         <span>Free to download</span>
       </div>
@@ -179,7 +183,6 @@ const Footer = () => (
       </div>
       <nav aria-label="Footer" className="lb-footer-links">
         <a href="#faq">FAQ</a>
-        <Link to="/quiz">Bible Quiz</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
         <a href="mailto:team@agapelabs.co.uk">Contact</a>

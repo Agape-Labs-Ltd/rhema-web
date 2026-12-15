@@ -3,7 +3,7 @@
 // that don't run JavaScript still read the content, titles and structured data.
 //
 //   dist/index.html            home, pre-rendered + JSON-LD
-//   dist/quiz.html, privacy.html, terms.html   GitHub Pages serves /quiz etc. from these with a 200
+//   dist/privacy.html, terms.html   GitHub Pages serves /privacy and /terms from these with a 200
 //   dist/get/index.html        empty shell (phones redirect in JS), noindex
 //   dist/404.html              empty shell for unknown paths, noindex
 //   dist/sitemap.xml
@@ -14,21 +14,6 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
-
-// The Supabase client (quiz leaderboard) reads localStorage when imported.
-// Always replace it: newer Node ships a half-working localStorage global.
-const memory = new Map();
-Object.defineProperty(globalThis, "localStorage", {
-  configurable: true,
-  value: {
-    getItem: (k) => memory.get(k) ?? null,
-    setItem: (k, v) => memory.set(k, String(v)),
-    removeItem: (k) => memory.delete(k),
-    clear: () => memory.clear(),
-    key: () => null,
-    length: 0,
-  },
-});
 
 const { render, PAGES, NOT_FOUND, canonicalUrl, homeStructuredData, SITE_URL } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href

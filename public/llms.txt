@@ -21,7 +21,6 @@ Key facts:
 ## Pages
 
 - [Home](https://rhema-app.com/): what Rhema is, how a day works, plans, Pro and FAQ
-- [Bible quiz](https://rhema-app.com/quiz): 10 timed Bible trivia questions with an hourly leaderboard
 
 ## Optional
 

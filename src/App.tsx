@@ -2,12 +2,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, type ReactNode } from "react";
 import AuroraBackground from "@/components/AuroraBackground";
 import Index from "./pages/Index";
 import Get from "./pages/Get";
-import Quiz from "./pages/Quiz";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
@@ -52,7 +51,8 @@ export const AppRoutes = () => (
     <Routes>
       <Route path="/" element={<Index />} />
       <Route path="/get" element={<Get />} />
-      <Route path="/quiz" element={<Quiz />} />
+      {/* The Bible quiz was retired 15 Dec 2026; old links land on the home page. */}
+      <Route path="/quiz" element={<Navigate to="/" replace />} />
       <Route path="/privacy" element={<Privacy />} />
       <Route path="/privacy.html" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />

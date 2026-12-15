@@ -1,6 +1,6 @@
 /*
  * Rhema landing ("Landing B"), Sanctuary design language.
- * Every rule is scoped under .lb so the legal pages, quiz and shadcn theme
+ * Every rule is scoped under .lb so the legal pages and shadcn theme
  * keep their own styles.
  */
 .lb {
@@ -282,6 +282,7 @@
   .lb-rating { padding: 0 12px; gap: 5px; }
   .lb-stars svg { width: 12px; height: 12px; }
   .lb-on-the { display: none; }
+  .lb-rating-count { display: none; }
   .lb-h2 { font-size: 36px; line-height: 40px; letter-spacing: -0.8px; }
   .lb-how-grid, .lb-plans { padding-top: 72px; padding-bottom: 72px; }
   .lb-how-stage { height: 600px; }

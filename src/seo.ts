@@ -7,7 +7,15 @@
  * visitor navigates inside the app.
  */
 
+import rating from "./app-store-rating.json";
+
 export const SITE_URL = "https://rhema-app.com";
+
+/** App Store rating (UK storefront), refreshed at build by scripts/fetch-rating.mjs. */
+export const APP_STORE_RATING = {
+  value: Math.round(rating.ratingValue * 10) / 10,
+  count: rating.ratingCount,
+};
 
 export const APP_STORE_URL = "https://apps.apple.com/app/id6750488143";
 export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.agape.rhema";
@@ -29,12 +37,6 @@ export const PAGES: PageMeta[] = [
     title: "Rhema: Bible Memory & Scripture Meditation App",
     description:
       "Memorise Bible verses and meditate on Scripture in a few minutes a day. Guided plans, spaced repetition and a tree that grows as you do. Free on iPhone and Android.",
-  },
-  {
-    path: "/quiz",
-    title: "Bible Quiz: 10 Questions Against the Clock | Rhema",
-    description:
-      "How well do you know the Bible? Answer 10 Bible trivia questions in 10 seconds each, then see where you land on this hour's leaderboard.",
   },
   {
     path: "/privacy",
@@ -138,6 +140,13 @@ export function homeStructuredData() {
     installUrl: [APP_STORE_URL, PLAY_STORE_URL],
     sameAs: [APP_STORE_URL, PLAY_STORE_URL],
     offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: APP_STORE_RATING.value.toFixed(1),
+      ratingCount: APP_STORE_RATING.count,
+      bestRating: "5",
+      worstRating: "1",
+    },
     publisher: { "@id": `${SITE_URL}/#org` },
   };
   const site = {
