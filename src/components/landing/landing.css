@@ -1,6 +1,6 @@
 /*
  * Rhema landing ("Landing B"), Sanctuary design language.
- * Every rule is scoped under .lb so the legal pages, quiz and shadcn theme
+ * Every rule is scoped under .lb so the legal pages and shadcn theme
  * keep their own styles.
  */
 .lb {
@@ -282,6 +282,7 @@
   .lb-rating { padding: 0 12px; gap: 5px; }
   .lb-stars svg { width: 12px; height: 12px; }
   .lb-on-the { display: none; }
+  .lb-rating-count { display: none; }
   .lb-h2 { font-size: 36px; line-height: 40px; letter-spacing: -0.8px; }
   .lb-how-grid, .lb-plans { padding-top: 72px; padding-bottom: 72px; }
   .lb-how-stage { height: 600px; }
@@ -302,4 +303,28 @@
   .lb-closing-verse { font-size: 26px; line-height: 38px; }
   .lb-closing .lb-store { flex: 1 1 200px; }
   .lb-footer-inner { padding-top: 40px; }
+}
+
+/* FAQ */
+.lb-faq { padding-bottom: 104px; display: flex; flex-wrap: wrap; gap: 40px 64px; }
+.lb-faq-head { flex: 1 1 280px; display: flex; flex-direction: column; gap: 14px; }
+.lb-faq-list { flex: 2 1 520px; border-top: 1px solid var(--hairline); }
+.lb-faq-item { border-bottom: 1px solid var(--hairline); }
+.lb-faq-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; }
+.lb-faq-item summary::-webkit-details-marker { display: none; }
+.lb-faq-item summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 4px; }
+.lb-faq-item h3 { margin: 0; font: 600 18px/26px var(--f-ui); color: var(--ink); }
+.lb-faq-item p { padding: 0 40px 24px 0; font-size: 16px; line-height: 26px; color: var(--ink-2); max-width: 680px; }
+.lb-faq-mark { position: relative; flex: none; width: 16px; height: 16px; }
+.lb-faq-mark::before,
+.lb-faq-mark::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; border-radius: 1px; background: var(--ink); transition: transform 0.25s ease; }
+.lb-faq-mark::after { transform: rotate(90deg); }
+.lb-faq-item[open] .lb-faq-mark::after { transform: rotate(0deg); }
+@media (max-width: 720px) {
+  .lb-faq { padding-bottom: 72px; gap: 24px; }
+  .lb-faq-item h3 { font-size: 16px; line-height: 23px; }
+  .lb-faq-item p { padding-right: 0; font-size: 15px; line-height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-faq-mark::before, .lb-faq-mark::after { transition: none; }
 }
