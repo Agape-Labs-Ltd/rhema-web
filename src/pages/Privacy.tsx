@@ -8,7 +8,7 @@ const Privacy = () => {
         <div className="prose prose-slate max-w-none">
           <h1 className="text-4xl font-bold text-teal-text mb-2 font-serif">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">
-            Last Updated: 9 December 2026
+            Last Updated: 15 December 2026
           </p>
 
           <section className="mb-8">
@@ -120,7 +120,23 @@ const Privacy = () => {
           </section>
 
           <section className="mb-8">
-            <h3 className="text-xl font-semibold text-foreground mb-3">2.9 Our Website</h3>
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.9 How You Found Rhema (Install Attribution)</h3>
+            <p className="text-foreground leading-relaxed mb-2">
+              When we advertise Rhema, we want to know which ads lead to people installing and using the app, so we can stop paying for ads that don't help anyone. We use <strong>AppsFlyer</strong> for this. When you open the app, AppsFlyer receives:
+            </p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>A random ID it creates for your installation, and the ID your device's app store gives to Rhema (on iPhone, the "identifier for vendor", which is the same only across apps from Agape Labs)</li>
+              <li>Device information (device model, operating system version, app version, language) and your IP address</li>
+              <li>The app store's install referral details and, on iPhone, a token from Apple that says whether you came from an Apple Ads advert</li>
+              <li>When you finish signing up, finish setting up the app, or start Rhema Pro. Your subscription events reach AppsFlyer from RevenueCat together with your account's user ID</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-4">
+              We do <strong>not</strong> use your device's advertising identifier (the IDFA on iPhone or the advertising ID on Android), so Rhema never asks to track you and does not follow what you do in other companies' apps or websites. AppsFlyer does not receive your name, your email address or anything you read, write or practise in the app. If you came from an ad, AppsFlyer tells the ad network (for example Apple Ads or Meta) that the install or one of the events above came from that ad, so the ad network can report on it. Apple's privacy-preserving SKAdNetwork reports for iPhone are anonymous and cannot be linked to you.
+            </p>
+          </section>
+
+          <section className="mb-8">
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.10 Our Website</h3>
             <p className="text-foreground leading-relaxed mb-4">
               When you visit rhema-app.com, we use PostHog to count visits without cookies. We record which pages you view, the website that sent you, your browser and device type, and whether you tap a link to the App Store or Google Play. Nothing is stored on your device, and visits are not linked to a Rhema account. To tell visitors apart, PostHog turns your IP address and browser details into a code mixed with a random value it deletes every day, so we cannot follow you from one day to the next. Your IP address is then discarded and is not used to look up your location.
             </p>
@@ -135,6 +151,7 @@ const Privacy = () => {
               <li><strong>Personalization</strong> - To customize your experience and track your progress</li>
               <li><strong>Communication</strong> - To send important service updates, security alerts, and support messages</li>
               <li><strong>Analytics</strong> - To understand how users interact with our app and improve features, including reviewing the text of meditation prompts to understand what users ask for</li>
+              <li><strong>Measuring our advertising</strong> - To learn which of our ads lead people to install and use Rhema (see Section 2.9)</li>
               <li><strong>Security</strong> - To detect, prevent, and address technical issues, fraud, and abuse</li>
               <li><strong>Legal Compliance</strong> - To comply with applicable laws and regulations</li>
               <li><strong>Subscription Management</strong> - To unlock Rhema Pro for subscribers and to review requests for free Pro access</li>
@@ -146,7 +163,7 @@ const Privacy = () => {
             <p className="text-foreground leading-relaxed mb-2">We process your personal data under the following legal bases:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
               <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, and creating meditations you ask for</li>
-              <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
+              <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to measure which of our ads work (install attribution), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
               <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith question described below. You can withdraw consent at any time</li>
               <li><strong>Legal Obligation</strong> - To comply with legal requirements</li>
             </ul>
@@ -194,6 +211,7 @@ const Privacy = () => {
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
               <li><strong>Google Gemini</strong> - The AI model that creates meditations. Receives the text you type when you ask for a meditation, and returns suggested verses and a theme.</li>
+              <li><strong>AppsFlyer</strong> - Measures which of our ads lead to installs and sign-ups (install attribution). Receives the information described in Section 2.9, and shares with an ad network only whether an install or event came from that network's ad. We have turned off AppsFlyer's options to share extra data with ad networks for ad targeting. Based in Israel, with data stored in the United States and the European Union.</li>
               <li><strong>API.Bible</strong> - Provides Bible text for some translations. When you read one of these translations, the app tells API.Bible that the text was displayed, as its publishers' licences require. This includes your device's identifier (an ID the app store provides to the app) and a random session ID, but not your name, email address or account ID. Hosted in the United States.</li>
             </ul>
             <p className="text-foreground leading-relaxed mb-2">We may also share your data:</p>
@@ -202,7 +220,7 @@ const Privacy = () => {
               <li><strong>Business Transfers</strong> - In connection with a merger, acquisition, or sale of assets (with notice to you)</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              We do <strong>not</strong> sell your personal data to third parties. We do <strong>not</strong> share your data for advertising purposes.
+              We do <strong>not</strong> sell your personal data to third parties. We do <strong>not</strong> use your data to target ads at you, and we do not let ad networks build a profile of you. The only advertising-related sharing is the ad measurement described in Section 2.9.
             </p>
           </section>
 
@@ -217,7 +235,7 @@ const Privacy = () => {
               <li>Other legally approved transfer mechanisms</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations) and <strong>API.Bible</strong> (Bible text) process your data in the United States. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
+              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations) and <strong>API.Bible</strong> (Bible text) process your data in the United States, and <strong>AppsFlyer</strong> (install attribution) processes it in the United States and the European Union. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
             </p>
           </section>
 
@@ -231,6 +249,7 @@ const Privacy = () => {
               <li><strong>Faith Answers</strong> - Retained only while your consent stands. Deleted when you withdraw consent or delete your account</li>
               <li><strong>"Can't afford Pro?" Requests</strong> - Retained while we review your request and for as long as any free Pro access we give you lasts</li>
               <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes. Deleting your account in the app does not automatically remove analytics data held by PostHog; email us and we will delete it</li>
+              <li><strong>Install Attribution Data</strong> - Retained by AppsFlyer for up to 2 years. Email us and we will ask AppsFlyer to delete the data it holds about your device</li>
               <li><strong>Legal Requirements</strong> - Some data may be retained longer if required by law</li>
             </ul>
           </section>
@@ -300,13 +319,14 @@ const Privacy = () => {
               <li>Local storage for app preferences and session management</li>
               <li>Analytics with <strong>PostHog</strong>, which records events about how you use the app and links them to your account</li>
               <li>Session replay with <strong>PostHog</strong>, which records the in-app screens you see and the taps you make during your first session, with all text and images hidden</li>
+              <li>Install attribution with <strong>AppsFlyer</strong>, which reads your device's app-specific ID to learn whether you came from one of our ads (Section 2.9). It does not use your advertising identifier and does not track you across other companies' apps</li>
               <li>Authentication tokens to maintain your logged-in session</li>
             </ul>
             <p className="text-foreground leading-relaxed mb-4">
-              Our website, rhema-app.com, does not set cookies or store anything on your device. It counts visits with PostHog in cookieless mode, as described in Section 2.9.
+              Our website, rhema-app.com, does not set cookies or store anything on your device. It counts visits with PostHog in cookieless mode, as described in Section 2.10.
             </p>
             <p className="text-foreground leading-relaxed">
-              You can control some of these through your device settings, though disabling certain features may limit app functionality. There is currently no setting in the app to turn off analytics or session replay. If you would like us to stop analytics and session replay for your account, or to delete the analytics data we hold about you, email us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
+              You can control some of these through your device settings, though disabling certain features may limit app functionality. There is currently no setting in the app to turn off analytics or session replay. If you would like us to stop analytics, session replay or install attribution for your account, or to delete the analytics or attribution data held about you, email us at <a href="mailto:team@agapelabs.co.uk" className="text-teal-accent hover:underline">team@agapelabs.co.uk</a>.
             </p>
           </section>
 
