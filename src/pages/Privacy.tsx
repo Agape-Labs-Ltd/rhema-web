@@ -8,7 +8,7 @@ const Privacy = () => {
         <div className="prose prose-slate max-w-none">
           <h1 className="text-4xl font-bold text-teal-text mb-2 font-serif">Privacy Policy</h1>
           <p className="text-sm text-muted-foreground mb-8">
-            Last Updated: 15 December 2026
+            Last Updated: 17 December 2026
           </p>
 
           <section className="mb-8">
@@ -133,6 +133,21 @@ const Privacy = () => {
             <p className="text-foreground leading-relaxed mb-4">
               We do <strong>not</strong> use your device's advertising identifier (the IDFA on iPhone or the advertising ID on Android), so Rhema never asks to track you and does not follow what you do in other companies' apps or websites. AppsFlyer does not receive your name, your email address or anything you read, write or practise in the app. If you came from an ad, AppsFlyer tells the ad network (for example Apple Ads or Meta) that the install or one of the events above came from that ad, so the ad network can report on it. Apple's privacy-preserving SKAdNetwork reports for iPhone are anonymous and cannot be linked to you.
             </p>
+
+            <h3 className="text-xl font-semibold text-foreground mb-3">2.10 Recite (Saying a Verse Aloud)</h3>
+            <p className="text-foreground leading-relaxed mb-2">
+              In plan days you can say a verse from memory instead of typing it. This is called Recite. When you use it:
+            </p>
+            <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
+              <li>The app asks for microphone access the first time you tap the microphone, never before. If you only type, it never asks</li>
+              <li>While the microphone is listening (from when you tap it until you stop, pause, or move on), the app sends the sound straight from your device to <strong>Google Gemini</strong>, which turns it into text. It also sends some of the verse’s less common words and your phone’s variety of English (for example, UK English), so the words are spelled correctly</li>
+              <li>The audio does not pass through our servers, and we do not record or keep it. Our server only gives your device a one-time key for that session, after checking you are signed in. To set it up, it receives the same verse words and variety of English, and keeps neither</li>
+              <li>The text Google sends back stays on your device. The app compares it with the verse to show which words you got right, and then discards it. We do not store it or send it to analytics</li>
+              <li>We record the result, as we do when you type: how much of the verse you recalled, whether you spoke or typed, and how many hints you used</li>
+            </ul>
+            <p className="text-foreground leading-relaxed mb-4">
+              We use your voice only to turn it into text. We do not use it to identify you. You can turn off microphone access at any time in your device's settings and keep typing.
+            </p>
           </section>
 
           <section className="mb-8">
@@ -162,7 +177,7 @@ const Privacy = () => {
             <h2 className="text-2xl font-semibold text-teal-text mb-4">4. Legal Basis for Processing (GDPR)</h2>
             <p className="text-foreground leading-relaxed mb-2">We process your personal data under the following legal bases:</p>
             <ul className="list-disc list-inside space-y-2 mb-4 text-foreground">
-              <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, and creating meditations you ask for</li>
+              <li><strong>Contractual Necessity</strong> - To provide the Service you signed up for: your account, plans, progress, reminders, Rhema Pro, creating meditations you ask for, and turning your voice into text when you use Recite</li>
               <li><strong>Legitimate Interests</strong> - To understand how Rhema is used and improve it (analytics and session replay), to measure which of our ads work (install attribution), to review "Can't afford Pro?" requests, and to keep the Service secure and prevent fraud and abuse. You can object to this at any time (see Section 9)</li>
               <li><strong>Consent</strong> - Where we ask for it, such as for push notifications, marketing emails and the optional faith question described below. You can withdraw consent at any time</li>
               <li><strong>Legal Obligation</strong> - To comply with legal requirements</li>
@@ -210,7 +225,7 @@ const Privacy = () => {
               <li><strong>RevenueCat</strong> - Manages subscriptions. Receives your account's user ID and your purchase and subscription status from Apple or Google, so we know whether to unlock Rhema Pro. Hosted in the United States.</li>
               <li><strong>Firebase (Google)</strong> - Sends push notifications, such as your reminders, using Firebase Cloud Messaging. Receives a notification token for your device.</li>
               <li><strong>Apple App Store and Google Play</strong> - Process payments for Rhema Pro. Your payment is handled entirely by Apple or Google; we never see your card details.</li>
-              <li><strong>Google Gemini</strong> - The AI model that creates meditations. Receives the text you type when you ask for a meditation, and returns suggested verses and a theme.</li>
+              <li><strong>Google Gemini</strong> - The AI model that creates meditations and powers Recite. For meditations, it receives the text you type and returns suggested verses and a theme. For Recite, it receives the sound from your microphone while it is listening, with some of the verse’s words and your variety of English, and returns the words it heard (see Section 2.10).</li>
               <li><strong>AppsFlyer</strong> - Measures which of our ads lead to installs and sign-ups (install attribution). Receives the information described in Section 2.9, and shares with an ad network only whether an install or event came from that network's ad. We have turned off AppsFlyer's options to share extra data with ad networks for ad targeting. Based in Israel, with data stored in the United States and the European Union.</li>
               <li><strong>API.Bible</strong> - Provides Bible text for some translations. When you read one of these translations, the app tells API.Bible that the text was displayed, as its publishers' licences require. This includes your device's identifier (an ID the app store provides to the app) and a random session ID, but not your name, email address or account ID. Hosted in the United States.</li>
             </ul>
@@ -235,7 +250,7 @@ const Privacy = () => {
               <li>Other legally approved transfer mechanisms</li>
             </ul>
             <p className="text-foreground leading-relaxed">
-              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations) and <strong>API.Bible</strong> (Bible text) process your data in the United States, and <strong>AppsFlyer</strong> (install attribution) processes it in the United States and the European Union. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
+              In particular, <strong>PostHog</strong> (analytics and session replay), <strong>RevenueCat</strong> (subscriptions), <strong>Google Gemini</strong> (creating meditations and Recite) and <strong>API.Bible</strong> (Bible text) process your data in the United States, and <strong>AppsFlyer</strong> (install attribution) processes it in the United States and the European Union. For UK data, appropriate safeguards include the UK International Data Transfer Agreement, the UK Addendum to the EU Standard Contractual Clauses, or the UK–US data bridge where the recipient is certified under it.
             </p>
           </section>
 
@@ -248,6 +263,7 @@ const Privacy = () => {
               <li><strong>Account Data</strong> - Retained while your account is active. You can delete your account at any time in the app (Profile, then Delete account). This removes your account, your sign-in and the data linked to it from our database straight away; copies in backups are removed within 90 days. Subscription records held by Apple, Google and RevenueCat are kept by them for their own legal and billing purposes; email us if you would like us to ask RevenueCat to delete yours</li>
               <li><strong>Faith Answers</strong> - Retained only while your consent stands. Deleted when you withdraw consent or delete your account</li>
               <li><strong>"Can't afford Pro?" Requests</strong> - Retained while we review your request and for as long as any free Pro access we give you lasts</li>
+              <li><strong>Recite</strong> - We do not keep your voice or the text made from it. Google processes the audio to transcribe it under its Gemini API terms</li>
               <li><strong>Usage Data</strong> - Typically retained for up to 2 years for analytics purposes. Deleting your account in the app does not automatically remove analytics data held by PostHog; email us and we will delete it</li>
               <li><strong>Install Attribution Data</strong> - Retained by AppsFlyer for up to 2 years. Email us and we will ask AppsFlyer to delete the data it holds about your device</li>
               <li><strong>Legal Requirements</strong> - Some data may be retained longer if required by law</li>
