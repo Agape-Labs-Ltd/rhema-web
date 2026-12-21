@@ -15,6 +15,12 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 24px 60px -12px rgba(30, 20, 10, 0.45);
 }
 .ks-art { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 80%; display: block; }
+/* The cover fades into the card's dark ground, as in the app. */
+.ks-photo {
+  object-fit: cover; height: 76%;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
 .ks-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 8, 0) 0%, rgba(12, 10, 8, 0) 38%, rgba(12, 10, 8, 0.85) 60%, #0d0b09 78%); }
 .ks-frame { position: absolute; inset: 9px; border: 1px solid; border-radius: 8px; pointer-events: none; }
 .ks-medal {

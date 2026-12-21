@@ -25,7 +25,10 @@ const setMeta = (selector: string, value: string) =>
 const Keepsake = () => {
   const params = useParams();
   const { search, hash } = useLocation();
-  const code = params.code ?? codeFromQuery(search) ?? hash.replace(/^#/, "");
+  // /k/<slug>?<code> (shared from the app), /k?<code> (printed on the card),
+  // or /k/<code> (the first format).
+  const fromQuery = codeFromQuery(search) ?? (hash.replace(/^#/, "") || undefined);
+  const code = fromQuery ?? params.code ?? "";
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -112,7 +115,7 @@ const Found = ({ card }: { card: Card }) => {
   const days = daysBetween(card.started_on, card.completed_on);
   return (
     <>
-      <KeepsakeCard title={card.plan_title} verseCount={card.verse_count} foil={foil} />
+      <KeepsakeCard title={card.plan_title} verseCount={card.verse_count} foil={foil} slug={card.plan_slug} />
       <section className="ks-facts">
         <p className="lb-label">A Rhema keepsake</p>
         <h2 className="lb-display ks-serial">

@@ -5,7 +5,8 @@
 //   dist/index.html            home, pre-rendered + JSON-LD
 //   dist/privacy.html, terms.html   GitHub Pages serves /privacy and /terms from these with a 200
 //   dist/get/index.html        empty shell (phones redirect in JS), noindex
-//   dist/k.html                empty shell for keepsake links (/k?<code>), served with a 200, noindex
+//   dist/k.html, k/index.html  empty shell for keepsake links (/k?<code>), served with a 200, noindex
+//   dist/k/<slug>.html         per-plan keepsake shell (/k/<slug>?<code>): the plan's title and art in the preview
 //   dist/404.html              empty shell for unknown paths and old /k/<code> keepsake links, noindex
 //   dist/sitemap.xml
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -16,7 +17,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
-const { render, PAGES, NOT_FOUND, KEEPSAKE, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } = await import(
+const { render, PAGES, NOT_FOUND, KEEPSAKE, KEEPSAKE_PREVIEW, KEEPSAKE_PLANS, coverFor, canonicalUrl, homeStructuredData, SITE_URL } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
@@ -40,6 +41,13 @@ function page(meta, body, extraHead = "", preview = meta) {
   html = setAttr(html, /(<meta property="og:url" content=")([^"]*)(")/, url);
   html = setAttr(html, /(<meta name="twitter:title" content=")([^"]*)(")/, preview.title);
   html = setAttr(html, /(<meta name="twitter:description" content=")([^"]*)(")/, preview.description);
+  if (preview.image) {
+    html = setAttr(html, /(<meta property="og:image" content=")([^"]*)(")/, preview.image.url);
+    html = setAttr(html, /(<meta name="twitter:image" content=")([^"]*)(")/, preview.image.url);
+    html = setAttr(html, /(<meta property="og:image:height" content=")([^"]*)(")/, String(preview.image.height));
+    html = setAttr(html, /(<meta property="og:image:alt" content=")([^"]*)(")/, preview.image.alt);
+    html = setAttr(html, /(<meta name="twitter:image:alt" content=")([^"]*)(")/, preview.image.alt);
+  }
   html = setAttr(html, /(<link rel="canonical" href=")([^"]*)(")/, url);
   // A noindex page with no canonical of its own (the 404) points nowhere.
   if (meta.noindex && !meta.canonical) html = html.replace(/\n\s*<link rel="canonical"[^>]*>/, "");
@@ -76,6 +84,23 @@ for (const meta of PAGES) {
 // crawlers (WhatsApp, iMessage, Facebook) accept it. Old /k/<code> links still
 // arrive on the 404 shell, so its preview tags describe a keepsake too.
 await out("k.html", page(KEEPSAKE, "", "", KEEPSAKE_PREVIEW));
+// The same shell at k/index.html, in case /k is answered as the k/ folder.
+await out("k/index.html", page(KEEPSAKE, "", "", KEEPSAKE_PREVIEW));
+// One page per plan: the app shares /k/<slug>?<code>, so the preview shows
+// that plan's title and its cover art.
+for (const plan of KEEPSAKE_PLANS) {
+  const cover = coverFor(plan.slug);
+  await out(
+    `k/${plan.slug}.html`,
+    page({ ...KEEPSAKE, path: `/k/${plan.slug}` }, "", "", {
+      title: `A keepsake: ${plan.title}`,
+      description: `${plan.title}, hidden in the heart. A Bible memory plan finished in Rhema, the app for memorising and meditating on God's Word.`,
+      image: cover
+        ? { url: `${SITE_URL}${cover.src}`, height: 675, alt: `The ${plan.title} keepsake card art` }
+        : undefined,
+    }),
+  );
+}
 await out("404.html", page(NOT_FOUND, "", "", KEEPSAKE_PREVIEW));
 
 const today = new Date().toISOString().slice(0, 10);
