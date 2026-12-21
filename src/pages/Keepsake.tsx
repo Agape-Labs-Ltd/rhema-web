@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import KeepsakeCard from "@/components/keepsake/KeepsakeCard";
 import StoreButtons from "@/components/landing/StoreButtons";
-import { daysBetween, fetchKeepsake, foilFor, plural, type Keepsake as Card } from "@/lib/keepsake";
+import { codeFromQuery, daysBetween, fetchKeepsake, foilFor, plural, type Keepsake as Card } from "@/lib/keepsake";
 import { SITE_URL } from "@/seo";
 import logo from "@/assets/rhema_logo_light.svg";
 import "@/components/landing/landing.css";
@@ -18,11 +18,14 @@ const setMeta = (selector: string, value: string) =>
   document.head.querySelector(selector)?.setAttribute("content", value);
 
 /**
- * rhema-app.com/k/<code>: the public page for a shared keepsake card.
+ * rhema-app.com/k?<code>: the public page for a shared keepsake card
+ * (also opened as /k/<code>, the first link format, and /k#<code>).
  * Shows the card's front and the plan's facts, never who finished it.
  */
 const Keepsake = () => {
-  const { code = "" } = useParams();
+  const params = useParams();
+  const { search, hash } = useLocation();
+  const code = params.code ?? codeFromQuery(search) ?? hash.replace(/^#/, "");
   const [state, setState] = useState<State>({ status: "loading" });
   const [attempt, setAttempt] = useState(0);
 
@@ -56,7 +59,7 @@ const Keepsake = () => {
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[name="twitter:title"]', title);
     setMeta('meta[name="twitter:description"]', description);
-    setMeta('meta[property="og:url"]', `${SITE_URL}/k/${code.toLowerCase()}`);
+    setMeta('meta[property="og:url"]', `${SITE_URL}/k?${code.toLowerCase()}`);
   }, [state, code]);
 
   return (

@@ -5,7 +5,8 @@
 //   dist/index.html            home, pre-rendered + JSON-LD
 //   dist/privacy.html, terms.html   GitHub Pages serves /privacy and /terms from these with a 200
 //   dist/get/index.html        empty shell (phones redirect in JS), noindex
-//   dist/404.html              empty shell for unknown paths and /k/<code> keepsake links, noindex
+//   dist/k.html                empty shell for keepsake links (/k?<code>), served with a 200, noindex
+//   dist/404.html              empty shell for unknown paths and old /k/<code> keepsake links, noindex
 //   dist/sitemap.xml
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -15,7 +16,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const dist = path.join(root, "dist");
 const ssrDir = path.join(root, "dist-ssr");
 
-const { render, PAGES, NOT_FOUND, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } = await import(
+const { render, PAGES, NOT_FOUND, KEEPSAKE, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
@@ -71,7 +72,10 @@ for (const meta of PAGES) {
   await out(meta.path === "/" ? "index.html" : `${meta.path.slice(1)}.html`, page(meta, body, jsonLd));
 }
 
-// Keepsake links (/k/<code>) arrive on this shell, so its preview tags describe a keepsake.
+// Keepsake links: /k?<code> is served from k.html with a 200, so link-preview
+// crawlers (WhatsApp, iMessage, Facebook) accept it. Old /k/<code> links still
+// arrive on the 404 shell, so its preview tags describe a keepsake too.
+await out("k.html", page(KEEPSAKE, "", "", KEEPSAKE_PREVIEW));
 await out("404.html", page(NOT_FOUND, "", "", KEEPSAKE_PREVIEW));
 
 const today = new Date().toISOString().slice(0, 10);

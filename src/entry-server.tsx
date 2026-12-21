@@ -13,4 +13,4 @@ export function render(url: string) {
   );
 }
 
-export { PAGES, NOT_FOUND, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } from "./seo";
+export { PAGES, NOT_FOUND, KEEPSAKE, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } from "./seo";
