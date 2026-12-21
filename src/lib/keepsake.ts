@@ -26,6 +26,8 @@ export type Keepsake = {
   /** UTC dates, "YYYY-MM-DD". */
   started_on: string;
   completed_on: string;
+  /** Gold, or silver once over half the verses are a month unrecalled. */
+  foil?: "gold" | "silver";
 };
 
 /** Codes from claim_plan_keepsake: 6 characters, a–z and 2–9. */
@@ -55,9 +57,13 @@ export function daysBetween(startedOn: string, completedOn: string): number {
 
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** Foil by plan type, as in the app (KeepsakeFoilStyle): chapter gold, topical silver, featured rose. */
+/**
+ * The card's foil, as in the app (KeepsakeFoilStyle): gold, fading to
+ * silver when more than half the plan's verses haven't been recalled in
+ * over a month. keepsake_public works it out.
+ */
 export type Foil = {
-  name: "gold" | "silver" | "rose";
+  name: "gold" | "silver";
   /** Metallic gradient stops, light catching the foil. */
   stops: string[];
   /** "HIDDEN IN THE HEART" and other foil text. */
@@ -83,17 +89,24 @@ const FOILS: Record<Foil["name"], Foil> = {
     frame: "rgba(240, 242, 246, 0.55)",
     art: ["#2B3550", "#5A6A8E", "#B9C2D6"],
   },
-  rose: {
-    name: "rose",
-    stops: ["#8A5A52", "#EFC7BD", "#B07A6E", "#F8DDD5", "#94635A", "#DCAEA2"],
-    mark: "#EFC7BD",
-    frame: "rgba(248, 221, 213, 0.55)",
-    art: ["#3A1A2E", "#7A3A55", "#D99A8A"],
-  },
 };
 
-export const foilFor = (type: string): Foil =>
-  type === "chapter" ? FOILS.gold : type === "topical" ? FOILS.silver : FOILS.rose;
+export const foilFor = (foil?: string): Foil => (foil === "silver" ? FOILS.silver : FOILS.gold);
+
+/**
+ * A plan with no bundled art: the app's plum or rose topic tone (Plans
+ * tab), picked by slug exactly as keepsakeToneFor does in the app.
+ */
+export const toneFor = (slug: string): string => {
+  const tones = [
+    ["#6E3A70", "#3B2140"],
+    ["#8A4A5E", "#46243A"],
+  ];
+  let sum = 0;
+  for (let i = 0; i < slug.length; i++) sum += slug.charCodeAt(i);
+  const [a, b] = tones[sum % tones.length];
+  return `linear-gradient(160deg, ${a} 0%, ${b} 100%)`;
+};
 
 /** "?abc123" or "?c=abc123" → "abc123". */
 export const codeFromQuery = (search: string): string | undefined => {

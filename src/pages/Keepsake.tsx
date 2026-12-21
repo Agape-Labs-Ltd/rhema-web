@@ -111,7 +111,7 @@ const Keepsake = () => {
 };
 
 const Found = ({ card }: { card: Card }) => {
-  const foil = foilFor(card.plan_type);
+  const foil = foilFor(card.foil);
   const days = daysBetween(card.started_on, card.completed_on);
   return (
     <>

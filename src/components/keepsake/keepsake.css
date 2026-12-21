@@ -21,6 +21,7 @@
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
 }
+.ks-tone { background: linear-gradient(160deg, #6e3a70, #3b2140); }
 .ks-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 8, 0) 0%, rgba(12, 10, 8, 0) 38%, rgba(12, 10, 8, 0.85) 60%, #0d0b09 78%); }
 .ks-frame { position: absolute; inset: 9px; border: 1px solid; border-radius: 8px; pointer-events: none; }
 .ks-medal {

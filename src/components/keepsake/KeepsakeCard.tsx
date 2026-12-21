@@ -1,9 +1,9 @@
-import { useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { coverFor, type Foil } from "@/lib/keepsake";
+import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { coverFor, toneFor, type Foil } from "@/lib/keepsake";
 
 /**
  * The front of a keepsake card, drawn like the app's (keepsake_card.dart
- * `_Front`): the plan's cover art (or a landscape in the foil's colours), a dark fade, an inset foil
+ * `_Front`): the plan's cover art (or the app's plum or rose tone), a dark fade, an inset foil
  * frame, the verse count on a foil medallion and the plan title. It tilts
  * toward the pointer and the light slides across the foil.
  */
@@ -22,8 +22,6 @@ const KeepsakeCard = ({
   const cover = slug ? coverFor(slug) : null;
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const sky = useId();
-  const [deep, mid, sun] = foil.art;
   const foilGradient = `linear-gradient(135deg, ${foil.stops.join(", ")})`;
 
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
@@ -45,19 +43,7 @@ const KeepsakeCard = ({
         {cover ? (
           <img className="ks-art ks-photo" src={cover.src} alt="" style={{ objectPosition: cover.position }} />
         ) : (
-        <svg className="ks-art" viewBox="0 0 300 352" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor={deep} />
-              <stop offset="0.75" stopColor={mid} />
-              <stop offset="1" stopColor={sun} stopOpacity="0.85" />
-            </linearGradient>
-          </defs>
-          <rect width="300" height="352" fill={`url(#${sky})`} />
-          <circle cx="196" cy="150" r="34" fill={sun} opacity="0.9" />
-          <path d="M0 176 C60 140 110 150 160 170 S250 150 300 160 V352 H0 Z" fill={deep} opacity="0.75" />
-          <path d="M0 206 C70 180 140 196 190 206 S270 190 300 198 V352 H0 Z" fill={deep} />
-        </svg>
+          <div className="ks-art ks-tone" style={{ background: slug ? toneFor(slug) : undefined }} />
         )}
         <div className="ks-fade" />
         <div className="ks-frame" style={{ borderColor: foil.frame }} />
