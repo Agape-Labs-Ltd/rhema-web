@@ -1,0 +1,62 @@
+/* rhema-app.com/k/<code>: the shared keepsake card. Builds on landing.css (.lb). */
+
+.ks-page { min-height: 100vh; display: flex; flex-direction: column; background: radial-gradient(120% 70% at 50% 0%, #f6f1e7 0%, #fff 60%); }
+.ks-top { display: flex; justify-content: center; padding: 28px 24px 8px; }
+.ks-main { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 48px 72px; padding: 24px 24px 64px; max-width: 1040px; width: 100%; margin: 0 auto; }
+
+/* The card */
+.ks-stage { perspective: 1100px; flex: none; animation: ks-rise 0.7s cubic-bezier(0.33, 1, 0.68, 1) both; }
+.ks-card {
+  --ks-rx: 0deg; --ks-ry: 0deg; --ks-sheen: 50%;
+  position: relative; width: min(320px, 82vw); aspect-ratio: 300 / 440; border-radius: 14px; overflow: hidden;
+  background: #0d0b09; color: #fff;
+  transform: rotateX(var(--ks-rx)) rotateY(var(--ks-ry));
+  transition: transform 0.35s cubic-bezier(0.33, 1, 0.68, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 24px 60px -12px rgba(30, 20, 10, 0.45);
+}
+.ks-art { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 80%; display: block; }
+.ks-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 10, 8, 0) 0%, rgba(12, 10, 8, 0) 38%, rgba(12, 10, 8, 0.85) 60%, #0d0b09 78%); }
+.ks-frame { position: absolute; inset: 9px; border: 1px solid; border-radius: 8px; pointer-events: none; }
+.ks-medal {
+  position: absolute; top: 18px; right: 18px; width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 500 16px/18px var(--f-display); color: #2a2010; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+.ks-front-text { position: absolute; left: 22px; right: 22px; bottom: 26px; }
+.ks-mark { font: 600 9px/12px var(--f-ui); letter-spacing: 2px; text-transform: uppercase; margin: 0 0 8px; }
+.lb .ks-title { font-family: var(--f-display); font-weight: 500; font-variation-settings: "opsz" 144; font-size: 36px; line-height: 38px; letter-spacing: -0.8px; color: #fff; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lb .ks-title-long { font-size: 28px; line-height: 31px; }
+.ks-sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent calc(var(--ks-sheen) - 18%), rgba(255, 255, 255, 0.22) var(--ks-sheen), transparent calc(var(--ks-sheen) + 18%));
+}
+.ks-card-skeleton { width: min(320px, 82vw); aspect-ratio: 300 / 440; border-radius: 14px; background: linear-gradient(100deg, #efede9 30%, #f7f5f2 50%, #efede9 70%); background-size: 200% 100%; animation: ks-shimmer 1.4s linear infinite; }
+
+/* The words beside it */
+.ks-facts { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; max-width: 440px; }
+.ks-serial { font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+.ks-stats { font: 500 17px/24px var(--f-ui); color: var(--ink-2); }
+.ks-pitch { margin-top: 10px !important; margin-bottom: 8px !important; }
+.lb .ks-more { font-size: 15px; color: var(--muted); }
+
+/* Unknown code / error */
+.ks-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; max-width: 520px; }
+.ks-empty-title { font-size: 40px; line-height: 44px; letter-spacing: -1px; }
+.ks-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lb .ks-outline { box-shadow: inset 0 0 0 1px var(--hairline); }
+
+@media (max-width: 720px) {
+  .ks-main { gap: 28px; padding-top: 8px; }
+  .ks-card, .ks-card-skeleton { width: min(260px, 70vw); }
+  .ks-facts { align-items: center; text-align: center; }
+  .ks-facts .lb-stores { justify-content: center; }
+  .ks-serial, .ks-empty-title { font-size: 30px; line-height: 34px; }
+}
+
+@keyframes ks-rise { from { opacity: 0; transform: translateY(16px) rotateX(8deg); } to { opacity: 1; transform: none; } }
+@keyframes ks-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ks-stage { animation: none; }
+  .ks-card { transition: none; transform: none; }
+  .ks-card-skeleton { animation: none; }
+}

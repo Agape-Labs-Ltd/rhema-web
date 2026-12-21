@@ -14,7 +14,7 @@ import treeRose from "@/assets/landing/rc1.webp";
 import treePomegranate from "@/assets/landing/pc1.webp";
 
 /** Where a store link sits on the site. Becomes the store campaign name. */
-export type Placement = "hero" | "closing" | "try_verse";
+export type Placement = "hero" | "closing" | "try_verse" | "keepsake";
 
 /**
  * Store campaign: a button placement, or `get` / `get-<source>` for the

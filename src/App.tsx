@@ -10,6 +10,7 @@ import Get from "./pages/Get";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import Keepsake from "./pages/Keepsake";
 import { canonicalUrl, pageFor } from "./seo";
 
 const queryClient = new QueryClient();
@@ -57,6 +58,8 @@ export const AppRoutes = () => (
       <Route path="/privacy.html" element={<Privacy />} />
       <Route path="/terms" element={<Terms />} />
       <Route path="/terms.html" element={<Terms />} />
+      {/* Shared keepsake cards from the app (rendered client-side from the 404 shell). */}
+      <Route path="/k/:code" element={<Keepsake />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
