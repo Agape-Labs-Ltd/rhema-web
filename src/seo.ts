@@ -70,11 +70,37 @@ export const NOT_FOUND: PageMeta = {
   noindex: true,
 };
 
+/**
+ * rhema-app.com/k/<code>: a keepsake card shared from the app. Not a file on
+ * the site, so GitHub Pages serves the 404 shell and the page renders
+ * client-side; the shell's preview tags (KEEPSAKE_PREVIEW) are written for it.
+ */
+export const KEEPSAKE: PageMeta = {
+  path: "/k",
+  title: "A Rhema keepsake",
+  description: "A Bible memory plan, finished and hidden in the heart with Rhema.",
+  noindex: true,
+};
+
+/**
+ * Link-preview text for the 404 shell. The only unknown URLs people share are
+ * keepsake links, and crawlers don't run JavaScript, so the shell's Open Graph
+ * tags speak for a keepsake (the visible title stays "Page not found").
+ */
+export const KEEPSAKE_PREVIEW = {
+  title: "A keepsake from Rhema",
+  description:
+    "Scripture hidden in the heart: a Bible memory plan finished in Rhema, the app for memorising and meditating on God's Word.",
+};
+
+const KEEPSAKE_PATH = /^\/k\/[^/]+$/;
+
 /** Old Google Play listing URLs that serve the same page. */
 const ALIASES: Record<string, string> = { "/privacy.html": "/privacy", "/terms.html": "/terms" };
 
 export function pageFor(pathname: string): PageMeta {
   const clean = ALIASES[pathname] ?? (pathname.replace(/\/+$/, "") || "/");
+  if (KEEPSAKE_PATH.test(clean)) return { ...KEEPSAKE, path: clean.toLowerCase() };
   return PAGES.find((p) => p.path === clean) ?? NOT_FOUND;
 }
 
