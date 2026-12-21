@@ -71,9 +71,10 @@ export const NOT_FOUND: PageMeta = {
 };
 
 /**
- * rhema-app.com/k/<code>: a keepsake card shared from the app. Not a file on
- * the site, so GitHub Pages serves the 404 shell and the page renders
- * client-side; the shell's preview tags (KEEPSAKE_PREVIEW) are written for it.
+ * rhema-app.com/k?<code>: a keepsake card shared from the app. The page is
+ * dist/k.html (GitHub Pages ignores the query and answers 200, so link
+ * previews work); the card renders client-side. The first format,
+ * /k/<code>, lands on the 404 shell and still opens the card.
  */
 export const KEEPSAKE: PageMeta = {
   path: "/k",
@@ -100,6 +101,7 @@ const ALIASES: Record<string, string> = { "/privacy.html": "/privacy", "/terms.h
 
 export function pageFor(pathname: string): PageMeta {
   const clean = ALIASES[pathname] ?? (pathname.replace(/\/+$/, "") || "/");
+  if (clean === KEEPSAKE.path) return KEEPSAKE;
   if (KEEPSAKE_PATH.test(clean)) return { ...KEEPSAKE, path: clean.toLowerCase() };
   return PAGES.find((p) => p.path === clean) ?? NOT_FOUND;
 }

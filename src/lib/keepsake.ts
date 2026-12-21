@@ -94,3 +94,13 @@ const FOILS: Record<Foil["name"], Foil> = {
 
 export const foilFor = (type: string): Foil =>
   type === "chapter" ? FOILS.gold : type === "topical" ? FOILS.silver : FOILS.rose;
+
+/** "?abc123" or "?c=abc123" → "abc123". */
+export const codeFromQuery = (search: string): string | undefined => {
+  const q = search.replace(/^\?/, "");
+  if (!q) return undefined;
+  const named = new URLSearchParams(q).get("c");
+  if (named) return named;
+  const bare = q.split("&")[0];
+  return bare.includes("=") ? undefined : decodeURIComponent(bare);
+};
