@@ -1,13 +1,25 @@
 import { useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import type { Foil } from "@/lib/keepsake";
+import { coverFor, type Foil } from "@/lib/keepsake";
 
 /**
  * The front of a keepsake card, drawn like the app's (keepsake_card.dart
- * `_Front`): landscape art in the foil's colours, a dark fade, an inset foil
+ * `_Front`): the plan's cover art (or a landscape in the foil's colours), a dark fade, an inset foil
  * frame, the verse count on a foil medallion and the plan title. It tilts
  * toward the pointer and the light slides across the foil.
  */
-const KeepsakeCard = ({ title, verseCount, foil }: { title: string; verseCount: number; foil: Foil }) => {
+const KeepsakeCard = ({
+  title,
+  verseCount,
+  foil,
+  slug,
+}: {
+  title: string;
+  verseCount: number;
+  foil: Foil;
+  /** The plan's slug: its own cover art when the app bundles one. */
+  slug?: string;
+}) => {
+  const cover = slug ? coverFor(slug) : null;
   const ref = useRef<HTMLDivElement>(null);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const sky = useId();
@@ -30,6 +42,9 @@ const KeepsakeCard = ({ title, verseCount, foil }: { title: string; verseCount: 
   return (
     <div className="ks-stage" onPointerMove={onMove} onPointerLeave={() => setTilt({ x: 0, y: 0 })}>
       <div ref={ref} className="ks-card" style={style} role="img" aria-label={`Keepsake card: ${title}, ${verseCount} verses`}>
+        {cover ? (
+          <img className="ks-art ks-photo" src={cover.src} alt="" style={{ objectPosition: cover.position }} />
+        ) : (
         <svg className="ks-art" viewBox="0 0 300 352" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <defs>
             <linearGradient id={sky} x1="0" y1="0" x2="0" y2="1">
@@ -43,6 +58,7 @@ const KeepsakeCard = ({ title, verseCount, foil }: { title: string; verseCount: 
           <path d="M0 176 C60 140 110 150 160 170 S250 150 300 160 V352 H0 Z" fill={deep} opacity="0.75" />
           <path d="M0 206 C70 180 140 196 190 206 S270 190 300 198 V352 H0 Z" fill={deep} />
         </svg>
+        )}
         <div className="ks-fade" />
         <div className="ks-frame" style={{ borderColor: foil.frame }} />
         <div className="ks-medal" style={{ background: foilGradient }}>

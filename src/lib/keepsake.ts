@@ -104,3 +104,59 @@ export const codeFromQuery = (search: string): string | undefined => {
   const bare = q.split("&")[0];
   return bare.includes("=") ? undefined : decodeURIComponent(bare);
 };
+
+/**
+ * Every plan, for its keepsake page (dist/k/<slug>.html, written at build so
+ * link previews carry the plan's title and art). From the plan table on
+ * 21 Dec 2026; a plan added later still opens from the 404 shell, with the
+ * generic preview, until it is listed here.
+ */
+export const KEEPSAKE_PLANS: { slug: string; title: string }[] = [
+  { slug: "gospels-with-jesus", title: "A Walk through the Gospels with Jesus" },
+  { slug: "anxiety", title: "Anxiety" },
+  { slug: "starter-plan", title: "Starter Plan" },
+  { slug: "romans-8", title: "Romans 8" },
+  { slug: "fear", title: "Fear" },
+  { slug: "romans-6", title: "Romans 6" },
+  { slug: "psalms-with-david", title: "A Walk through the Psalms with David" },
+  { slug: "spiritual-warfare", title: "Spiritual Warfare" },
+  { slug: "depression", title: "Depression" },
+  { slug: "1-corinthians-13", title: "1 Corinthians 13" },
+  { slug: "doubt", title: "Doubt" },
+  { slug: "john-15", title: "John 15" },
+  { slug: "in-the-beginning", title: "In the Beginning" },
+  { slug: "temptation", title: "Temptation" },
+  { slug: "psalm-23", title: "Psalm 23" },
+  { slug: "identity-in-christ", title: "My Identity in Christ" },
+  { slug: "psalm-1", title: "Psalm 1" },
+  { slug: "psalm-19", title: "Psalm 19" },
+  { slug: "starter-peace-in-the-storm", title: "Peace in the Storm" },
+  { slug: "starter-gods-love", title: "God’s Love" },
+  { slug: "starter-knowing-jesus", title: "Knowing Jesus" },
+  { slug: "starter-teach-us-to-pray", title: "Teach us to Pray" },
+  { slug: "starter-trusting-gods-promises", title: "Trusting God’s Promises" },
+];
+
+/**
+ * The app's bundled cover art (public/plan-covers/<slug>.jpg, 1200×675) and
+ * where each subject sits across the width, as a CSS object-position: the
+ * app's PlanCover crop anchors (-1..1) mapped to 0..100%.
+ */
+const COVER_ANCHORS: Record<string, number> = {
+  "spiritual-warfare": -0.9,
+  "in-the-beginning": -0.3,
+  "psalms-with-david": -0.36,
+  "gospels-with-jesus": -0.1,
+  "identity-in-christ": -0.04,
+  "starter-teach-us-to-pray": -0.6,
+  "starter-gods-love": 0,
+  "starter-knowing-jesus": 0.02,
+  "starter-peace-in-the-storm": -0.02,
+  "starter-trusting-gods-promises": 0.04,
+};
+
+export const coverFor = (slug: string): { src: string; position: string } | null => {
+  const anchor = COVER_ANCHORS[slug];
+  if (anchor === undefined) return null;
+  return { src: `/plan-covers/${slug}.jpg`, position: `${((anchor + 1) / 2) * 100}% 50%` };
+};

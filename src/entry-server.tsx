@@ -13,4 +13,5 @@ export function render(url: string) {
   );
 }
 
+export { KEEPSAKE_PLANS, coverFor } from "./lib/keepsake";
 export { PAGES, NOT_FOUND, KEEPSAKE, KEEPSAKE_PREVIEW, canonicalUrl, homeStructuredData, SITE_URL } from "./seo";
